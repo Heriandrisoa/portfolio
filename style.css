@@ -9,6 +9,7 @@
   --accent: #B23A1A;
   --mark: #D6F84C;
   --mark-ink: #1E1A15;
+  --btn-ink: #FFFFFF;
 
   --sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
@@ -24,6 +25,7 @@
     --muted: #9A9182;
     --rule: #332E26;
     --accent: #F0764B;
+    --btn-ink: #15130F;
   }
 }
 
@@ -76,7 +78,7 @@ h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -.01em; }
 .lede { max-width: 36rem; font-size: clamp(1.1rem, 1.8vw, 1.3rem); line-height: 1.5; }
 
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 2.25rem; }
-.btn { padding: .8rem 1.25rem; background: var(--accent); color: #fff; font-weight: 700; text-decoration: none; }
+.btn { padding: .8rem 1.25rem; background: var(--accent); color: var(--btn-ink); font-weight: 700; text-decoration: none; }
 .btn:hover { background: var(--mark); color: var(--mark-ink); }
 
 .block { padding: clamp(4rem, 9vw, 7rem) var(--gutter); }
@@ -86,23 +88,25 @@ h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -.01em; }
 .hero { padding-top: clamp(4rem, 12vw, 9rem); padding-bottom: clamp(3rem, 8vw, 6rem); }
 .meta { display: flex; align-items: center; gap: .6rem; font: .85rem var(--mono); color: var(--muted); margin-bottom: 1.75rem; }
 .dot { width: .55rem; height: .55rem; border-radius: 50%; background: #3FA34D; }
-.quote { margin: 0; }
-.quote blockquote { margin: 0; }
-.quote p {
-  max-width: 17ch;
-  font-size: clamp(2.5rem, 7vw, 5.5rem);
+h1 {
+  font-size: clamp(3rem, 11vw, 8.5rem);
   font-weight: 800;
-  line-height: .98;
-  letter-spacing: -.045em;
-  text-indent: -.4em; /* hang the opening quote mark */
+  line-height: .88;
+  letter-spacing: -.05em;
 }
-.quote em { font-style: normal; color: var(--accent); }
-.quote figcaption { margin-top: 1.25rem; font: .85rem var(--mono); color: var(--muted); }
-.quote figcaption::before { content: "— "; }
+h1 .first { display: block; color: var(--accent); }
+.role { margin-top: 1.5rem; font: .95rem var(--mono); color: var(--muted); }
 
-h1 { margin-top: clamp(2.5rem, 5vw, 3.5rem); font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; }
-h1 span { display: block; font: 400 .9rem var(--mono); color: var(--accent); letter-spacing: 0; margin-top: .25rem; }
-.hero .lede { margin-top: 1.25rem; }
+.quote {
+  max-width: 34rem;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding-left: 1.25rem;
+  border-left: 4px solid var(--accent);
+}
+.quote p { font-size: clamp(1.35rem, 2.6vw, 1.9rem); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+.quote em { font-style: normal; background: var(--mark); color: var(--mark-ink); padding: 0 .15em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+.hero .lede { margin-top: 1.75rem; color: var(--muted); }
 
 /* ---------- Services ---------- */
 .services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--rule); }
