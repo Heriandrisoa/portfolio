@@ -89,7 +89,7 @@ h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -.01em; }
 .quote { margin: 0; }
 .quote blockquote { margin: 0; }
 .quote p {
-  max-width: 16ch;
+  max-width: 17ch;
   font-size: clamp(2.5rem, 7vw, 5.5rem);
   font-weight: 800;
   line-height: .98;
