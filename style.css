@@ -44,7 +44,8 @@ body {
 ::selection { background: var(--mark); color: var(--mark-ink); }
 
 a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
-a:hover { background: var(--mark); color: var(--mark-ink); text-decoration-color: transparent; }
+a { transition: color .15s, text-decoration-color .15s, background-color .15s; }
+a:hover { color: var(--accent); text-decoration-color: currentColor; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
@@ -80,7 +81,9 @@ h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -.01em; }
 
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 2.25rem; }
 .btn { padding: .8rem 1.25rem; background: var(--accent); color: var(--btn-ink); font-weight: 700; text-decoration: none; }
-.btn:hover { background: var(--mark); color: var(--mark-ink); }
+.btn:hover { background: var(--ink); color: var(--bg); }
+.nav-cta:hover { background: var(--accent); color: var(--btn-ink); }
+.lang:hover { background: var(--ink); color: var(--bg); }
 
 .block { padding: clamp(4rem, 9vw, 7rem) var(--gutter); }
 .block-head { margin-bottom: clamp(2rem, 4vw, 3rem); }
