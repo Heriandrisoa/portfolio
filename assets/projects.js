@@ -1,5 +1,5 @@
 /*
-  Projects shown in "Selected work", in both languages.
+  Projects shown in "Some of my projects", in both languages.
 
   To add a project, copy one entry and fill it in. Newest first.
     name    the project's name (a string, or { en, fr } if it differs)
