@@ -62,51 +62,65 @@
     a.addEventListener("click", function () { store("lang", a.dataset.lang); });
   });
 
-  /* ---------- Waves ---------- */
-  // Layered lines, each the sum of two slow sine waves, drawn in an SVG
-  // that stretches to its box (strokes keep their width).
+  /* ---------- Waves: twisted ribbons ---------- */
+  // Each ribbon is a band twisted along x and seen from the side. A strand at
+  // position s (from -1 to 1 across the band) sits at
+  //   y = centre(x) + s * R(x) * cos(phi(x))
+  // where phi turns steadily with x (the twist), the centre line undulates
+  // gently and the radius R breathes. Where cos(phi) = 0 every strand meets,
+  // which draws the knots; in between the strands fan out.
   var SVG = "http://www.w3.org/2000/svg";
   var reduceMotion = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
-  function waves(svg, o) {
+  function ribbons(svg, o) {
     if (!svg) return;
-    // The drawing is as wide as the screen in pixels, so the waves keep the
+    // The drawing is as wide as the screen in pixels, so a twist keeps the
     // same length on a phone as on a desktop instead of being squeezed.
-    var W = 1000, H = 400, STEP = 10;
+    var W = 1000, H = 400, STEP = 6;
     function size() {
       W = Math.max(320, Math.round(svg.getBoundingClientRect().width) || 1000);
       svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     }
     size();
     svg.setAttribute("preserveAspectRatio", "none");
-    var paths = [];
-    for (var k = 0; k < o.lines; k++) {
-      var path = document.createElementNS(SVG, "path");
-      var hot = o.hot && o.hot.indexOf(k) !== -1;
-      path.style.stroke = hot ? o.hotColor : o.color;
-      path.style.strokeWidth = hot ? 1.5 : 1;
-      path.style.opacity = hot ? 0.7 : (0.3 + 0.45 * Math.sin(Math.PI * (k + 1) / (o.lines + 1)));
-      svg.appendChild(path);
-      paths.push(path);
-    }
+
+    var strands = [];
+    o.bands.forEach(function (band) {
+      for (var k = 0; k < band.strands; k++) {
+        var sPos = band.strands === 1 ? 0 : -1 + 2 * k / (band.strands - 1);
+        var edge = k === 0 || k === band.strands - 1;
+        var path = document.createElementNS(SVG, "path");
+        path.style.stroke = edge ? band.edgeColor : band.color;
+        path.style.strokeWidth = edge ? band.edgeWidth : 1;
+        // Strands fade toward the middle of the band, so it reads as a surface.
+        path.style.opacity = (edge ? band.edgeOpacity : band.opacity * (0.45 + 0.55 * Math.abs(sPos))).toFixed(2);
+        svg.appendChild(path);
+        strands.push({ path: path, s: sPos, band: band });
+      }
+    });
+
     function draw(t) {
-      for (var k = 0; k < paths.length; k++) {
-        var base = H * (o.top + (o.bottom - o.top) * k / Math.max(1, paths.length - 1));
-        var d = "";
-        for (var x = 0; x <= W; x += STEP) {
-          var y = base
-            + o.amp * Math.sin(x * 0.0062 + t * 0.00021 + k * 0.32)
-            + o.amp * 0.55 * Math.sin(x * 0.0131 - t * 0.00034 + k * 0.57);
+      var T = t / 1000;
+      strands.forEach(function (st) {
+        var b = st.band, d = "";
+        for (var x = 0; x <= W + STEP; x += STEP) {
+          // Measured against a 1440 px screen, so twists keep their real size.
+          var u = x / 1440;
+          var phi = b.twist * 2 * Math.PI * u + b.spin * T + b.phase;
+          var centre = H * b.y + H * b.sway * Math.sin(2 * Math.PI * (0.7 * u) + 0.23 * T + b.phase);
+          var R = H * b.radius * (0.72 + 0.28 * Math.sin(2 * Math.PI * 1.3 * u - 0.31 * T + b.phase));
+          var y = centre + st.s * R * Math.cos(phi);
           d += (x ? "L" : "M") + x + " " + y.toFixed(1);
         }
-        paths[k].setAttribute("d", d);
-      }
+        st.path.setAttribute("d", d);
+      });
     }
-    draw(o.start || 0);
+
     var last = o.start || 0;
+    draw(last);
     window.addEventListener("resize", function () { size(); draw(last); });
     if (!o.animate) return;
-    // Drift only while the waves are on screen, and not with reduced motion.
-    var visible = true, raf = 0, t0 = performance.now() - (o.start || 0);
+    // Move only while on screen and visible, and not with reduced motion.
+    var visible = true, raf = 0, t0 = performance.now() - last;
     function loop(now) { last = now - t0; draw(last); raf = requestAnimationFrame(loop); }
     function sync() {
       cancelAnimationFrame(raf);
@@ -120,11 +134,24 @@
     if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", sync);
     sync();
   }
-  waves(document.querySelector(".hero-waves"), {
-    lines: 14, top: 0.32, bottom: 0.72, amp: 46, color: "var(--wave)", hotColor: "var(--wave-hot)", hot: [6, 7], animate: true, start: 4000
+
+  ribbons(document.querySelector(".hero-waves"), {
+    animate: true, start: 6000,
+    bands: [
+      // A quiet ribbon behind, half a turn out of step.
+      { strands: 14, y: 0.56, sway: 0.08, radius: 0.2, twist: 1.6, spin: 0.16, phase: 2.1,
+        color: "var(--wave)", opacity: 0.45, edgeColor: "var(--wave)", edgeWidth: 1, edgeOpacity: 0.6 },
+      // The main ribbon, with stronger edges.
+      { strands: 22, y: 0.52, sway: 0.1, radius: 0.26, twist: 1.25, spin: 0.22, phase: 0,
+        color: "var(--wave)", opacity: 0.75, edgeColor: "var(--wave-hot)", edgeWidth: 1.6, edgeOpacity: 0.85 }
+    ]
   });
-  waves(document.querySelector(".foot-waves"), {
-    lines: 5, top: 0.3, bottom: 0.7, amp: 70, color: "#2C5F58", start: 9000
+  ribbons(document.querySelector(".foot-waves"), {
+    start: 12000,
+    bands: [
+      { strands: 9, y: 0.5, sway: 0.08, radius: 0.36, twist: 3, spin: 0, phase: 0.6,
+        color: "#2C5F58", opacity: 0.9, edgeColor: "#3E8F84", edgeWidth: 1.2, edgeOpacity: 0.9 }
+    ]
   });
 
   /* ---------- Projects: a masonry wall ---------- */
