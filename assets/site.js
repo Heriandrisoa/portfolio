@@ -6,6 +6,7 @@
       toDark: "Switch to dark mode", toLight: "Switch to light mode",
       all: "All",
       wip: "In progress",
+      open: "Open project", close: "Close", prev: "Previous project", next: "Next project",
       count: function (n, f) { return n + (n === 1 ? " project" : " projects") + (f ? " in " + f : ""); },
       more: function (n) { return "Show all " + n + " projects"; }, less: "Show fewer"
     },
@@ -13,6 +14,7 @@
       toDark: "Passer en mode sombre", toLight: "Passer en mode clair",
       all: "Tous",
       wip: "En cours",
+      open: "Ouvrir le projet", close: "Fermer", prev: "Projet précédent", next: "Projet suivant",
       count: function (n, f) { return n + " projet" + (n === 1 ? "" : "s") + (f ? " · " + f : ""); },
       more: function (n) { return "Voir les " + n + " projets"; }, less: "Voir moins"
     }
@@ -175,9 +177,86 @@
     body.append(top, el("h3", p.image ? "" : "visually-hidden", tr(p.name)), el("p", "pin-desc", tr(p.desc)), el("p", "tools", p.tools));
     var l = links(p); if (l) body.appendChild(l);
     body.appendChild(tagList(p));
-    card.appendChild(body);
+    // One button stretched over the whole pin opens the focus view;
+    // links inside the pin sit above it and stay clickable.
+    var opener = el("button", "pin-open");
+    opener.type = "button";
+    opener.setAttribute("aria-label", T.open + " : " + tr(p.name));
+    opener.setAttribute("aria-haspopup", "dialog");
+    opener.addEventListener("click", function () { openFocus(i, opener); });
+    card.append(body, opener);
     return card;
   }
+
+  /* Focus view: the project opened large, in a modal dialog. */
+  var dialog = el("dialog", "focus");
+  dialog.setAttribute("aria-labelledby", "focus-title");
+  var focusStage = el("div", "focus-stage");
+  var focusInfo = el("div", "focus-info");
+  var closeBtn = el("button", "focus-close", "×");
+  closeBtn.type = "button";
+  closeBtn.setAttribute("aria-label", T.close);
+  var prevBtn = el("button", "focus-nav focus-prev", "←");
+  prevBtn.type = "button";
+  prevBtn.setAttribute("aria-label", T.prev);
+  var nextBtn = el("button", "focus-nav focus-next", "→");
+  nextBtn.type = "button";
+  nextBtn.setAttribute("aria-label", T.next);
+  var focusCard = el("div", "focus-card");
+  focusCard.append(focusStage, focusInfo);
+  dialog.append(focusCard, closeBtn, prevBtn, nextBtn);
+  document.body.appendChild(dialog);
+
+  var shownIdx = [];
+  var focusAt = -1;
+  var returnTo = null;
+  function fillFocus() {
+    var i = shownIdx[focusAt], p = data[i];
+    var m = media(p, i);
+    m.classList.add("focus-media");
+    if (m.tagName === "FIGURE") m.querySelector("img").loading = "eager";
+    focusStage.replaceChildren(m);
+    var top = el("div", "pin-top");
+    top.appendChild(el("span", "", String(i + 1).padStart(2, "0") + " / " + String(data.length).padStart(2, "0")));
+    var s = status(p); if (s) top.appendChild(s);
+    var title = el("h3", "", tr(p.name));
+    title.id = "focus-title";
+    focusInfo.replaceChildren(top, title, el("p", "focus-desc", tr(p.desc)), el("p", "tools", p.tools));
+    var l = links(p); if (l) focusInfo.appendChild(l);
+    focusInfo.appendChild(tagList(p));
+    var many = shownIdx.length > 1;
+    prevBtn.hidden = nextBtn.hidden = !many;
+    focusCard.classList.remove("swap");
+    void focusCard.offsetWidth;
+    focusCard.classList.add("swap");
+  }
+  function openFocus(i, from) {
+    focusAt = shownIdx.indexOf(i);
+    if (focusAt === -1) return;
+    returnTo = from;
+    fillFocus();
+    if (dialog.showModal) dialog.showModal(); else dialog.setAttribute("open", "");
+    document.documentElement.classList.add("has-focus");
+    closeBtn.focus();
+  }
+  function step(d) {
+    focusAt = (focusAt + d + shownIdx.length) % shownIdx.length;
+    fillFocus();
+  }
+  function closeFocus() { if (dialog.open) dialog.close(); }
+  dialog.addEventListener("close", function () {
+    document.documentElement.classList.remove("has-focus");
+    if (returnTo && document.contains(returnTo)) returnTo.focus();
+  });
+  closeBtn.addEventListener("click", closeFocus);
+  prevBtn.addEventListener("click", function () { step(-1); });
+  nextBtn.addEventListener("click", function () { step(1); });
+  // A click on the dimmed backdrop (outside the card and buttons) closes it.
+  dialog.addEventListener("click", function (e) { if (e.target === dialog) closeFocus(); });
+  dialog.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft" && shownIdx.length > 1) { e.preventDefault(); step(-1); }
+    if (e.key === "ArrowRight" && shownIdx.length > 1) { e.preventDefault(); step(1); }
+  });
 
   function columnCount() {
     var w = wall.clientWidth || mount.clientWidth;
@@ -214,6 +293,7 @@
     });
     if (countEl) countEl.textContent = T.count(matching.length, state.filter ? tagLabel(state.filter) : "");
 
+    shownIdx = shown.map(function (it) { return it.i; });
     cards = shown.map(function (it) { return pin(it.p, it.i); });
     if (nextLink) {
       var nextPin = nextLink.cloneNode(true);

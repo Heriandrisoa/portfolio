@@ -164,7 +164,13 @@ nav .btn { min-height: 2.5rem; padding: 0 1.1rem; font-weight: 500; }
   background: var(--bg); border: 1px solid var(--rule); border-radius: 18px;
   transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s, border-color .35s;
 }
-.pin:hover { transform: translateY(-6px); border-color: var(--rule-strong); box-shadow: 0 22px 40px -24px rgb(23 20 15 / .45); }
+.pin { position: relative; }
+.pin:hover, .pin:focus-within { z-index: 2; transform: translateY(-6px) scale(1.04); border-color: var(--rule-strong); box-shadow: 0 30px 60px -28px rgb(23 20 15 / .55); }
+.wall:has(.pin:hover) .pin:not(:hover) { opacity: .72; }
+.pin { transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s, border-color .35s, opacity .35s; }
+.pin-open { position: absolute; inset: 0; z-index: 1; width: 100%; border: 0; padding: 0; background: transparent; cursor: zoom-in; border-radius: inherit; }
+.pin-open:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.pin .links { position: relative; z-index: 2; }
 .pin-media { position: relative; margin: 0; overflow: hidden; background: var(--raise); border-bottom: 1px solid var(--rule); }
 .pin-media img { display: block; width: 100%; height: auto; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
 .pin:hover .pin-media img { transform: scale(1.035); }
@@ -194,6 +200,34 @@ nav .btn { min-height: 2.5rem; padding: 0 1.1rem; font-weight: 500; }
 .pin:hover .art-grid i:nth-child(3n) { opacity: .9 !important; }
 
 /* Last pin: an invitation, drawn as an empty slot. */
+/* Focus view */
+.has-focus { overflow: hidden; }
+.focus { width: min(72rem, calc(100vw - 2rem)); max-width: none; max-height: calc(100vh - 2rem); padding: 0; border: 0; background: transparent; color: var(--ink); overflow: visible; }
+.focus::backdrop { background: rgb(12 10 8 / .72); backdrop-filter: blur(6px); }
+.focus[open] { animation: focus-in .35s cubic-bezier(.2, .8, .2, 1); }
+.focus[open]::backdrop { animation: fade-in .3s ease-out; }
+@keyframes focus-in { from { opacity: 0; transform: translateY(24px) scale(.96); } }
+@keyframes fade-in { from { opacity: 0; } }
+.focus-card { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(17rem, 1fr); max-height: calc(100vh - 2rem); overflow: hidden; background: var(--bg); border: 1px solid var(--rule); border-radius: 22px; box-shadow: 0 40px 80px -30px rgb(0 0 0 / .6); }
+.focus-card.swap { animation: swap .35s cubic-bezier(.2, .8, .2, 1); }
+@keyframes swap { from { opacity: .3; transform: scale(.985); } }
+.focus-stage { display: grid; place-items: center; min-height: 20rem; background: var(--raise); }
+.focus-media { width: 100%; height: 100%; border: 0; }
+.focus-media img { width: 100%; height: 100%; max-height: calc(100vh - 2rem); object-fit: contain; }
+.focus-media.cover { aspect-ratio: auto !important; min-height: 26rem; padding: 2rem; }
+.focus-media .cover-name { font-size: clamp(2.5rem, 5vw, 4.5rem); }
+.focus-info { display: flex; flex-direction: column; gap: .9rem; padding: 2.25rem 2rem 2rem; overflow-y: auto; }
+.focus-info h3 { font-size: clamp(1.6rem, 2.4vw, 2.2rem); line-height: 1.1; padding-right: 2rem; }
+.focus-desc { font-size: 1.05rem; line-height: 1.65; color: var(--text); }
+.focus-info .links { display: flex; flex-wrap: wrap; gap: 1rem; font-weight: 500; }
+.focus-close, .focus-nav { position: absolute; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid var(--rule-strong); background: var(--bg); color: var(--ink); font-size: 1.25rem; cursor: pointer; transition: transform .2s, background-color .2s; }
+.focus-close { top: .9rem; right: .9rem; z-index: 3; font-size: 1.6rem; }
+.focus-nav { top: 50%; transform: translateY(-50%); }
+.focus-prev { left: -1.4rem; }
+.focus-next { right: -1.4rem; }
+.focus-close:hover, .focus-nav:hover { background: var(--ink); color: var(--on-ink); }
+.focus-nav:hover { transform: translateY(-50%) scale(1.08); }
+
 .pin-next {
   min-height: 12rem; padding: 1.4rem; justify-content: space-between; gap: 1rem;
   background: transparent; border: 1.5px dashed var(--rule-strong); color: var(--ink);
@@ -254,6 +288,15 @@ nav .btn { min-height: 2.5rem; padding: 0 1.1rem; font-weight: 500; }
   nav { gap: .75rem; }
   nav .hide-sm { display: none; }
   .stack-row { grid-template-columns: 1fr; gap: .6rem; }
+  .focus-card { grid-template-columns: 1fr; overflow-y: auto; }
+  .focus-stage { min-height: 0; }
+  .focus-media img { max-height: 55vh; }
+  .focus-media.cover { min-height: 16rem; }
+  .focus-nav { top: auto; bottom: .9rem; transform: none; z-index: 3; }
+  .focus-nav:hover { transform: none; }
+  .focus-prev { left: auto; right: 4.25rem; }
+  .focus-next { right: .9rem; }
+  .focus-info { padding-bottom: 4.5rem; }
   .stack-row h3 { padding-top: 0; }
   .facts div { grid-template-columns: 1fr; gap: .2rem; }
 }
@@ -261,6 +304,7 @@ nav .btn { min-height: 2.5rem; padding: 0 1.1rem; font-weight: 500; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   body, .pin, .pin-media img, .btn { transition: none; }
-  .pin:hover { transform: none; }
+  .pin:hover, .pin:focus-within { transform: none; }
+  .focus[open], .focus[open]::backdrop, .focus-card.swap { animation: none; }
   .wave i { animation: none; }
 }
