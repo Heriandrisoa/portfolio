@@ -86,15 +86,23 @@ h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -.01em; }
 .hero { padding-top: clamp(4rem, 12vw, 9rem); padding-bottom: clamp(3rem, 8vw, 6rem); }
 .meta { display: flex; align-items: center; gap: .6rem; font: .85rem var(--mono); color: var(--muted); margin-bottom: 1.75rem; }
 .dot { width: .55rem; height: .55rem; border-radius: 50%; background: #3FA34D; }
-h1 {
-  max-width: 15ch;
-  font-size: clamp(2.6rem, 7.5vw, 5.75rem);
+.quote { margin: 0; }
+.quote blockquote { margin: 0; }
+.quote p {
+  max-width: 16ch;
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
   font-weight: 800;
-  line-height: .95;
+  line-height: .98;
   letter-spacing: -.045em;
+  text-indent: -.4em; /* hang the opening quote mark */
 }
-h1 em { font-style: normal; color: var(--accent); }
-.hero .lede { margin-top: 2rem; }
+.quote em { font-style: normal; color: var(--accent); }
+.quote figcaption { margin-top: 1.25rem; font: .85rem var(--mono); color: var(--muted); }
+.quote figcaption::before { content: "— "; }
+
+h1 { margin-top: clamp(2.5rem, 5vw, 3.5rem); font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; }
+h1 span { display: block; font: 400 .9rem var(--mono); color: var(--accent); letter-spacing: 0; margin-top: .25rem; }
+.hero .lede { margin-top: 1.25rem; }
 
 /* ---------- Services ---------- */
 .services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--rule); }
@@ -119,6 +127,12 @@ h1 em { font-style: normal; color: var(--accent); }
 .tag { padding: .1rem .45rem; background: var(--mark); color: var(--mark-ink); text-transform: none; letter-spacing: 0; }
 .more { margin-top: 2rem; color: var(--muted); }
 
+/* ---------- Tech stack ---------- */
+.stack-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 2rem; }
+.stack-group h3 { font: .8rem var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .08em; padding-bottom: .6rem; border-bottom: 2px solid var(--ink); }
+.stack-group li { padding: .55rem 0; border-bottom: 1px solid var(--rule); font-size: 1.05rem; }
+.block + .block { padding-top: 0; }
+
 /* ---------- About ---------- */
 .about { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 5vw, 4rem); }
 .prose { display: grid; align-content: start; gap: 1.1rem; max-width: 36rem; font-size: 1.1rem; }
@@ -138,6 +152,7 @@ h1 em { font-style: normal; color: var(--accent); }
 @media (max-width: 900px) {
   .projects { grid-template-columns: 1fr; }
   .about { grid-template-columns: 1fr; }
+  .stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 640px) {
