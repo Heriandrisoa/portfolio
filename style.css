@@ -93,7 +93,7 @@ h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -.01em; }
 .meta { display: flex; align-items: center; gap: .6rem; font: .85rem var(--mono); color: var(--muted); margin-bottom: 1.75rem; }
 .dot { width: .55rem; height: .55rem; border-radius: 50%; background: #3FA34D; }
 h1 {
-  font-size: clamp(2.5rem, 7vw, 5.25rem);
+  font-size: clamp(2.75rem, 9vw, 6.75rem);
   font-weight: 800;
   line-height: .88;
   letter-spacing: -.05em;
@@ -101,9 +101,18 @@ h1 {
 h1 .first { display: block; color: var(--accent); }
 .identity { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.25rem 2.5rem; }
 .badges { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; padding-bottom: .35rem; }
-.badges li { font: .85rem var(--mono); padding: .4rem .75rem; }
-.badges li:first-child { background: var(--ink); color: var(--bg); }
-.badges li:last-child { background: var(--mark); color: var(--mark-ink); }
+.badges li {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .4rem .9rem .4rem .75rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  border-radius: 999px;
+  font-size: .92rem;
+  font-weight: 500;
+}
+.badges li::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); }
+.badges li:last-child::before { background: #2FA89A; }
 
 .quote {
   max-width: 34rem;
