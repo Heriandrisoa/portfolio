@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mikajy Heriandrisoa · Software, AI &amp; Computer Vision</title>
-  <meta name="description" content="Computer Science student in Antananarivo building AI and systems software in C++ and Python.">
+  <title>Mikajy Heriandrisoa · AI, computer vision &amp; backend developer</title>
+  <meta name="description" content="Software developer in Antananarivo building AI features, computer vision, backends and web apps in C++, Python and .NET.">
   <meta property="og:title" content="Mikajy Heriandrisoa">
-  <meta property="og:description" content="Computer Science student in Antananarivo building AI and systems software in C++ and Python.">
+  <meta property="og:description" content="AI features, computer vision, backends and web apps in C++, Python and .NET.">
   <meta property="og:url" content="https://mikajy.heriandrisoa.com/">
   <meta name="theme-color" content="#EEE9DC" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15130F" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23B23A1A'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' font-weight='700' text-anchor='middle' fill='%23D6F84C'%3Ed%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23B23A1A'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='19' font-weight='700' text-anchor='middle' fill='%23D6F84C'%3EM%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,162 +18,147 @@
 
   <header class="top">
     <div class="wrap top-inner">
-      <a class="brand" href="#">mikajy</a>
+      <a class="brand" href="#">Mikajy H.</a>
       <nav aria-label="Sections">
-        <a href="#about"><span>d</span>About</a>
-        <a href="#projects"><span>r</span>Projects</a>
-        <a href="#skills"><span>m</span>Skills</a>
-        <a href="#education"><span>f</span>Education</a>
-        <a href="#contact"><span>l</span>Contact</a>
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a class="nav-cta" href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main id="main" class="wrap">
-    <section class="hero">
-      <p class="meta">Antananarivo, Madagascar · L3 Computer Science</p>
-      <h1>Mikajy<br>Heriandrisoa</h1>
+  <main id="main">
+    <!-- Hero -->
+    <section class="wrap hero">
+      <p class="meta"><span class="dot" aria-hidden="true"></span>Open to freelance projects and internships</p>
+      <h1>I build software that <em>sees</em>, <em>listens</em> and runs fast.</h1>
       <p class="lede">
-        I build AI and systems software in C++ and Python: voice authentication,
-        a sol-fa sheet scanner, and NumPy rewritten from scratch.
+        I'm Mikajy Heriandrisoa, a developer in Antananarivo. I add AI to products
+        (computer vision, voice and face recognition) and build the backends and
+        web apps around it, in C++, Python and .NET.
       </p>
-      <p class="solfa" aria-hidden="true">
-        |<b>d</b> :<b>r</b> :<b>m</b> :<b>f</b> |<b>s</b> :<b>–</b> :<b>l</b> :<b>t</b> |<b>d'</b> :<b>–</b> :<b>–</b> :<b>–</b> ||
+      <p class="cta">
+        <a class="btn" href="#contact">Start a project</a>
+        <a href="#work">See my work</a>
       </p>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="wrap block">
+      <div class="block-head">
+        <p class="label">Services</p>
+        <h2>What I can build for you</h2>
+      </div>
+      <ul class="services">
+        <li>
+          <h3>AI &amp; computer vision</h3>
+          <p>Object detection, face and voice recognition, image processing. I pick or train the model, then run it in production with ONNX Runtime.</p>
+          <p class="tools">OpenCV · YOLO · SFace · SpeechBrain · TensorFlow</p>
+        </li>
+        <li>
+          <h3>Backends &amp; APIs</h3>
+          <p>REST APIs and services that your app or your AI model sits behind, with a proper database and Docker for deployment.</p>
+          <p class="tools">FastAPI · ASP.NET Core · C++ Crow · PostgreSQL · MySQL</p>
+        </li>
+        <li>
+          <h3>Web applications</h3>
+          <p>Front ends your users actually work in: dashboards, upload-and-review flows, admin tools.</p>
+          <p class="tools">React · TypeScript · Node.js · Razor</p>
+        </li>
+        <li>
+          <h3>Performance-critical C++</h3>
+          <p>Code that has to be fast or close to the hardware: numerical libraries, inference servers, data processing.</p>
+          <p class="tools">Modern C++ · Linux · Bash</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Projects -->
+    <section id="work" class="band">
+      <div class="wrap">
+        <div class="block-head">
+          <p class="label">Selected work</p>
+          <h2>Projects</h2>
+        </div>
+        <ol class="projects">
+          <li class="project">
+            <p class="kind">AI · Biometrics</p>
+            <h3>Voice Signature Authentication</h3>
+            <p>
+              Log in with your voice. The system detects when someone is speaking, removes
+              background noise, then checks the voice against the enrolled user.
+              SpeechBrain models run with ONNX Runtime inside a C++ server built on Crow.
+            </p>
+            <p class="tools">C++ · Crow · Python · ONNX Runtime · SpeechBrain</p>
+          </li>
+          <li class="project">
+            <p class="kind">Systems · C++</p>
+            <h3>numcpp</h3>
+            <p>
+              The core of NumPy, rewritten from scratch in C++: n-dimensional arrays,
+              broadcasting, indexing and slicing, element-wise operations and linear algebra.
+              The kind of low-level code that numerical and AI software is built on.
+            </p>
+            <p class="tools">C++</p>
+          </li>
+          <li class="project">
+            <p class="kind">Web app · Document reading <span class="tag">In progress</span></p>
+            <h3>Solfa Scanner</h3>
+            <p>
+              Turns a photo of printed sheet music (tonic sol-fa) into music you can play.
+              Users take a picture, correct any misread notes, and listen. A Python parser
+              builds a structured song model that the React app uses.
+            </p>
+            <p class="tools">React · TypeScript · Python · FastAPI · Pydantic</p>
+          </li>
+        </ol>
+        <p class="more">More on <a href="https://github.com/heriandrisoa">GitHub</a>.</p>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="wrap block">
+      <div class="block-head">
+        <p class="label">About</p>
+        <h2>Who you'd be working with</h2>
+      </div>
+      <div class="about">
+        <div class="prose">
+          <p>
+            I'm finishing a Bachelor's in Computer Science (Licence 3, software development)
+            at the Université d'Antananarivo, graduating in 2026.
+          </p>
+          <p>
+            I like understanding a system down to its foundations, which is why I rewrote
+            NumPy instead of just using it. On a project, that means I can work on every layer:
+            the model, the server it runs in, and the interface people use.
+          </p>
+        </div>
+        <dl class="facts">
+          <div><dt>Based in</dt><dd>Antananarivo, Madagascar</dd></div>
+          <div><dt>Languages</dt><dd>Malagasy, French, English</dd></div>
+          <div><dt>Education</dt><dd>Licence 3 Computer Science, Université d'Antananarivo (2026)<br>Baccalauréat S, Mention Bien</dd></div>
+          <div><dt>Also knows</dt><dd>C#, JavaScript, SQL, Scikit-learn, Pandas, NumPy, Matplotlib, Git</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="wrap contact">
+      <p class="label">Contact</p>
+      <h2>Have a project in mind?</h2>
+      <p class="lede">Tell me what you need. I'll reply with how I'd approach it.</p>
       <p class="cta">
         <a class="btn" href="mailto:lalymikajy@gmail.com">lalymikajy@gmail.com</a>
         <a href="https://github.com/heriandrisoa">github.com/heriandrisoa</a>
       </p>
     </section>
-
-    <section id="about" class="block">
-      <h2><span class="mark">d</span>About</h2>
-      <div class="body prose">
-        <p>
-          I'm Ialy Mikajy Hasina Heriandrisoa, a third-year Computer Science student at the
-          Université d'Antananarivo, specialising in software development. I like working
-          close to the metal: writing the array library instead of importing it, and putting
-          neural networks behind small, fast C++ servers.
-        </p>
-        <p>
-          Most of what I build starts from something around me: the choir I sing in, or
-          problems people face here in Madagascar. That is where I want to use what I learn.
-        </p>
-      </div>
-    </section>
-
-    <section id="projects" class="block">
-      <h2><span class="mark">r</span>Projects</h2>
-      <ol class="body projects">
-        <li class="project">
-          <div class="project-head">
-            <h3>Solfa Scanner</h3>
-            <span class="tag">In progress</span>
-          </div>
-          <p>
-            Choir singers photograph a tonic sol-fa sheet, correct any misread notes, and
-            hear it played back. A rule-based Python parser turns the notation into a song
-            model shared with the React frontend.
-          </p>
-          <p class="stack">React · TypeScript · Python · FastAPI · Pydantic</p>
-        </li>
-        <li class="project">
-          <div class="project-head">
-            <h3>Voice Signature Authentication</h3>
-          </div>
-          <p>
-            Voice biometric login with voice activity detection and noise reduction.
-            SpeechBrain models run through ONNX Runtime inside a C++ backend built on Crow.
-          </p>
-          <p class="stack">C++ · Crow · Python · ONNX Runtime · SpeechBrain · VAD</p>
-        </li>
-        <li class="project">
-          <div class="project-head">
-            <h3>numcpp</h3>
-          </div>
-          <p>
-            The core of NumPy, re-implemented from scratch in C++: an n-dimensional array
-            type, broadcasting, indexing and slicing, element-wise operations and linear algebra.
-          </p>
-          <p class="stack">C++</p>
-        </li>
-      </ol>
-    </section>
-
-    <section id="skills" class="block">
-      <h2><span class="mark">m</span>Skills</h2>
-      <dl class="body skills">
-        <div>
-          <dt>Languages</dt>
-          <dd>C++, Python, C#, JavaScript, TypeScript, SQL, Bash</dd>
-        </div>
-        <div>
-          <dt>AI &amp; vision</dt>
-          <dd>OpenCV, YOLO, ONNX Runtime, SFace, SpeechBrain, TensorFlow, scikit-learn, NumPy, Pandas, Matplotlib</dd>
-        </div>
-        <div>
-          <dt>Web &amp; backend</dt>
-          <dd>ASP.NET Core, Razor, Node.js, React, FastAPI, Pydantic, Crow, REST APIs</dd>
-        </div>
-        <div>
-          <dt>Tools &amp; data</dt>
-          <dd>Linux, Git, Docker, PostgreSQL, MySQL</dd>
-        </div>
-      </dl>
-    </section>
-
-    <section id="education" class="block">
-      <h2><span class="mark">f</span>Education</h2>
-      <ol class="body timeline">
-        <li>
-          <span class="when">2026</span>
-          <div>
-            <h3>Licence in Computer Science, L3 MISA</h3>
-            <p>Université d'Antananarivo, Mention Informatique et Technologie. Software development track. Graduating in 2026.</p>
-          </div>
-        </li>
-        <li>
-          <span class="when">Bac</span>
-          <div>
-            <h3>Baccalauréat, Série S</h3>
-            <p>Mention Bien.</p>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <section id="elsewhere" class="block">
-      <h2><span class="mark">s</span>Off the keyboard</h2>
-      <div class="body columns">
-        <div>
-          <h3>Spoken</h3>
-          <p>Malagasy, native<br>French, B2<br>English, B2</p>
-        </div>
-        <div>
-          <h3>Interests</h3>
-          <p>Choral singing<br>Guitar<br>Chess</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="block contact">
-      <h2><span class="mark">l</span>Contact</h2>
-      <div class="body">
-        <p class="big">
-          Internship, project or just a question?<br>
-          <a href="mailto:lalymikajy@gmail.com">Write to me.</a>
-        </p>
-        <p class="links">
-          <a href="mailto:lalymikajy@gmail.com">lalymikajy@gmail.com</a>
-          <a href="https://github.com/heriandrisoa">GitHub</a>
-        </p>
-      </div>
-    </section>
   </main>
 
   <footer class="wrap foot">
-    <p>Mikajy Heriandrisoa, Antananarivo</p>
-    <p>Sections are numbered in tonic sol-fa: d r m f s l.</p>
+    <p>© 2026 Mikajy Heriandrisoa</p>
+    <p>Antananarivo, Madagascar</p>
   </footer>
 </body>
 </html>
