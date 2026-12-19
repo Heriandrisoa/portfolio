@@ -112,7 +112,8 @@ h1 .first { display: block; color: var(--accent); }
   font-weight: 500;
 }
 .badges li::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: var(--accent); }
-.badges li:last-child::before { background: #2FA89A; }
+.badges li:nth-child(2)::before { background: #2FA89A; }
+.badges li:nth-child(3)::before { background: var(--ink); }
 
 .quote {
   max-width: 34rem;
