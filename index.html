@@ -16,9 +16,11 @@
   <link rel="alternate" hreflang="x-default" href="https://mikajy.heriandrisoa.com/">
   <link rel="stylesheet" href="style.css">
   <script>
-    // First visit from a French-language browser: show the French page.
+    // Show the French page if the visitor chose French, or, with no choice yet,
+    // if their browser is set to French.
     try {
-      if (!localStorage.getItem("lang") && /^fr\b/i.test(navigator.language || "")) location.replace("fr/");
+      var lang = localStorage.getItem("lang");
+      if (lang === "fr" || (!lang && /^fr\b/i.test(navigator.language || ""))) location.replace("fr/index.html");
     } catch (e) {}
   </script>
 </head>
@@ -34,7 +36,7 @@
         <a href="#stack">Stack</a>
         <a href="#about">About</a>
         <a class="nav-cta" href="#contact">Contact</a>
-        <a class="lang" href="fr/" hreflang="fr" lang="fr" data-lang="fr" aria-label="Version française">FR</a>
+        <a class="lang" href="fr/index.html" hreflang="fr" lang="fr" data-lang="fr" aria-label="Version française">FR</a>
       </nav>
     </div>
   </header>
