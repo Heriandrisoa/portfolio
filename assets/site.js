@@ -69,66 +69,108 @@
   // where phi turns steadily with x (the twist), the centre line undulates
   // gently and the radius R breathes. Where cos(phi) = 0 every strand meets,
   // which draws the knots; in between the strands fan out.
-  var SVG = "http://www.w3.org/2000/svg";
+  //
+  // Drawn on a canvas at 30 frames a second: the motion is slow, and
+  // rewriting SVG paths every frame made the page stutter.
   var reduceMotion = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
-  function ribbons(svg, o) {
-    if (!svg) return;
-    // The drawing is as wide as the screen in pixels, so a twist keeps the
-    // same length on a phone as on a desktop instead of being squeezed.
-    var W = 1000, H = 400, STEP = 6;
-    function size() {
-      W = Math.max(320, Math.round(svg.getBoundingClientRect().width) || 1000);
-      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+  function ribbons(canvas, o) {
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext("2d");
+    var W = 0, H = 0, STEP = 8;
+    var colors = {};
+    function readColors() {
+      var cs = getComputedStyle(canvas);
+      o.bands.forEach(function (b) {
+        [b.color, b.edgeColor].forEach(function (c) {
+          colors[c] = c.indexOf("--") === 0 ? cs.getPropertyValue(c).trim() : c;
+        });
+      });
     }
-    size();
-    svg.setAttribute("preserveAspectRatio", "none");
+    function size() {
+      var r = canvas.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = Math.max(1, Math.round(r.width));
+      H = Math.max(1, Math.round(r.height));
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+    }
 
     var strands = [];
     o.bands.forEach(function (band) {
       for (var k = 0; k < band.strands; k++) {
-        var sPos = band.strands === 1 ? 0 : -1 + 2 * k / (band.strands - 1);
+        var sPos = -1 + 2 * k / (band.strands - 1);
         var edge = k === 0 || k === band.strands - 1;
-        var path = document.createElementNS(SVG, "path");
-        path.style.stroke = edge ? band.edgeColor : band.color;
-        path.style.strokeWidth = edge ? band.edgeWidth : 1;
-        // Strands fade toward the middle of the band, so it reads as a surface.
-        path.style.opacity = (edge ? band.edgeOpacity : band.opacity * (0.45 + 0.55 * Math.abs(sPos))).toFixed(2);
-        svg.appendChild(path);
-        strands.push({ path: path, s: sPos, band: band });
+        strands.push({
+          s: sPos, band: band,
+          color: edge ? band.edgeColor : band.color,
+          width: edge ? band.edgeWidth : 1,
+          // Strands fade toward the middle of the band, so it reads as a surface.
+          alpha: edge ? band.edgeOpacity : band.opacity * (0.45 + 0.55 * Math.abs(sPos))
+        });
       }
     });
 
+    // Per band and per x, the centre, radius and twist are shared by all its
+    // strands, so they are worked out once per frame.
     function draw(t) {
       var T = t / 1000;
-      strands.forEach(function (st) {
-        var b = st.band, d = "";
-        for (var x = 0; x <= W + STEP; x += STEP) {
+      ctx.clearRect(0, 0, W, H);
+      var n = Math.ceil(W / STEP) + 1;
+      o.bands.forEach(function (b) {
+        var cy = new Float32Array(n), ry = new Float32Array(n);
+        for (var i = 0; i < n; i++) {
           // Measured against a 1440 px screen, so twists keep their real size.
-          var u = x / 1440;
+          var u = (i * STEP) / 1440;
           var phi = b.twist * 2 * Math.PI * u + b.spin * T + b.phase;
-          var centre = H * b.y + H * b.sway * Math.sin(2 * Math.PI * (0.7 * u) + 0.23 * T + b.phase);
-          var R = H * b.radius * (0.72 + 0.28 * Math.sin(2 * Math.PI * 1.3 * u - 0.31 * T + b.phase));
-          var y = centre + st.s * R * Math.cos(phi);
-          d += (x ? "L" : "M") + x + " " + y.toFixed(1);
+          cy[i] = H * b.y + H * b.sway * Math.sin(2 * Math.PI * 0.7 * u + 0.23 * T + b.phase);
+          ry[i] = H * b.radius * (0.72 + 0.28 * Math.sin(2 * Math.PI * 1.3 * u - 0.31 * T + b.phase)) * Math.cos(phi);
         }
-        st.path.setAttribute("d", d);
+        b._cy = cy; b._ry = ry;
       });
+      strands.forEach(function (st) {
+        var cy = st.band._cy, ry = st.band._ry;
+        ctx.beginPath();
+        ctx.moveTo(0, cy[0] + st.s * ry[0]);
+        for (var i = 1; i < n; i++) ctx.lineTo(i * STEP, cy[i] + st.s * ry[i]);
+        ctx.strokeStyle = colors[st.color];
+        ctx.globalAlpha = st.alpha;
+        ctx.lineWidth = st.width;
+        ctx.stroke();
+      });
+      ctx.globalAlpha = 1;
     }
 
     var last = o.start || 0;
+    readColors();
+    size();
     draw(last);
     window.addEventListener("resize", function () { size(); draw(last); });
+    // Redraw in the new colours when the theme changes.
+    new MutationObserver(function () { readColors(); draw(last); }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
     if (!o.animate) return;
+
     // Move only while on screen and visible, and not with reduced motion.
-    var visible = true, raf = 0, t0 = performance.now() - last;
-    function loop(now) { last = now - t0; draw(last); raf = requestAnimationFrame(loop); }
+    var visible = true, raf = 0, prev = 0, t0 = performance.now() - last;
+    function loop(now) {
+      raf = requestAnimationFrame(loop);
+      if (now - prev < 32) return; // about 30 frames a second
+      prev = now;
+      last = now - t0;
+      draw(last);
+    }
     function sync() {
       cancelAnimationFrame(raf);
       raf = 0;
-      if (visible && !reduceMotion.matches && !document.hidden) raf = requestAnimationFrame(loop);
+      if (visible && !reduceMotion.matches && !document.hidden) {
+        t0 = performance.now() - last; // carry on where it stopped
+        raf = requestAnimationFrame(loop);
+      }
     }
     if (window.IntersectionObserver) {
-      new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; sync(); }).observe(svg);
+      new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; sync(); }).observe(canvas);
     }
     document.addEventListener("visibilitychange", sync);
     if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", sync);
@@ -139,18 +181,11 @@
     animate: true, start: 6000,
     bands: [
       // A quiet ribbon behind, half a turn out of step.
-      { strands: 14, y: 0.56, sway: 0.08, radius: 0.2, twist: 1.6, spin: 0.16, phase: 2.1,
-        color: "var(--wave)", opacity: 0.45, edgeColor: "var(--wave)", edgeWidth: 1, edgeOpacity: 0.6 },
+      { strands: 12, y: 0.56, sway: 0.08, radius: 0.2, twist: 1.6, spin: 0.16, phase: 2.1,
+        color: "--wave", opacity: 0.45, edgeColor: "--wave", edgeWidth: 1, edgeOpacity: 0.6 },
       // The main ribbon, with stronger edges.
-      { strands: 22, y: 0.52, sway: 0.1, radius: 0.26, twist: 1.25, spin: 0.22, phase: 0,
-        color: "var(--wave)", opacity: 0.75, edgeColor: "var(--wave-hot)", edgeWidth: 1.6, edgeOpacity: 0.85 }
-    ]
-  });
-  ribbons(document.querySelector(".foot-waves"), {
-    start: 12000,
-    bands: [
-      { strands: 9, y: 0.5, sway: 0.08, radius: 0.36, twist: 3, spin: 0, phase: 0.6,
-        color: "#2C5F58", opacity: 0.9, edgeColor: "#3E8F84", edgeWidth: 1.2, edgeOpacity: 0.9 }
+      { strands: 20, y: 0.52, sway: 0.1, radius: 0.26, twist: 1.25, spin: 0.22, phase: 0,
+        color: "--wave", opacity: 0.75, edgeColor: "--wave-hot", edgeWidth: 1.6, edgeOpacity: 0.85 }
     ]
   });
 
