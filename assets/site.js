@@ -62,21 +62,69 @@
     a.addEventListener("click", function () { store("lang", a.dataset.lang); });
   });
 
-  /* ---------- Waveforms ---------- */
-  function wave(node, count, fn) {
-    if (!node) return;
-    for (var i = 0; i < count; i++) node.appendChild(fn(i));
+  /* ---------- Waves ---------- */
+  // Layered lines, each the sum of two slow sine waves, drawn in an SVG
+  // that stretches to its box (strokes keep their width).
+  var SVG = "http://www.w3.org/2000/svg";
+  var reduceMotion = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  function waves(svg, o) {
+    if (!svg) return;
+    // The drawing is as wide as the screen in pixels, so the waves keep the
+    // same length on a phone as on a desktop instead of being squeezed.
+    var W = 1000, H = 400, STEP = 10;
+    function size() {
+      W = Math.max(320, Math.round(svg.getBoundingClientRect().width) || 1000);
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    }
+    size();
+    svg.setAttribute("preserveAspectRatio", "none");
+    var paths = [];
+    for (var k = 0; k < o.lines; k++) {
+      var path = document.createElementNS(SVG, "path");
+      var hot = o.hot && o.hot.indexOf(k) !== -1;
+      path.style.stroke = hot ? o.hotColor : o.color;
+      path.style.strokeWidth = hot ? 1.5 : 1;
+      path.style.opacity = hot ? 0.7 : (0.3 + 0.45 * Math.sin(Math.PI * (k + 1) / (o.lines + 1)));
+      svg.appendChild(path);
+      paths.push(path);
+    }
+    function draw(t) {
+      for (var k = 0; k < paths.length; k++) {
+        var base = H * (o.top + (o.bottom - o.top) * k / Math.max(1, paths.length - 1));
+        var d = "";
+        for (var x = 0; x <= W; x += STEP) {
+          var y = base
+            + o.amp * Math.sin(x * 0.0062 + t * 0.00021 + k * 0.32)
+            + o.amp * 0.55 * Math.sin(x * 0.0131 - t * 0.00034 + k * 0.57);
+          d += (x ? "L" : "M") + x + " " + y.toFixed(1);
+        }
+        paths[k].setAttribute("d", d);
+      }
+    }
+    draw(o.start || 0);
+    var last = o.start || 0;
+    window.addEventListener("resize", function () { size(); draw(last); });
+    if (!o.animate) return;
+    // Drift only while the waves are on screen, and not with reduced motion.
+    var visible = true, raf = 0, t0 = performance.now() - (o.start || 0);
+    function loop(now) { last = now - t0; draw(last); raf = requestAnimationFrame(loop); }
+    function sync() {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      if (visible && !reduceMotion.matches && !document.hidden) raf = requestAnimationFrame(loop);
+    }
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; sync(); }).observe(svg);
+    }
+    document.addEventListener("visibilitychange", sync);
+    if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", sync);
+    sync();
   }
-  wave(document.querySelector(".wave"), 56, function (i) {
-    var b = el("i", i >= 22 && i <= 33 ? "hot" : "");
-    b.style.height = Math.round(18 + Math.abs(Math.sin(i * 0.42) * Math.cos(i * 0.13)) * 82) + "%";
-    b.style.animationDelay = (-(i * 0.09) % 2.6).toFixed(2) + "s";
-    return b;
+  waves(document.querySelector(".hero-waves"), {
+    lines: 14, top: 0.32, bottom: 0.72, amp: 46, color: "var(--wave)", hotColor: "var(--wave-hot)", hot: [6, 7], animate: true, start: 4000
   });
-  wave(document.querySelector(".foot-wave"), 120, function (i) {
-    var b = el("i");
-    b.style.height = Math.round(15 + Math.abs(Math.sin(i * 0.31) * Math.cos(i * 0.07)) * 85) + "%";
-    return b;
+  waves(document.querySelector(".foot-waves"), {
+    lines: 5, top: 0.3, bottom: 0.7, amp: 70, color: "#2C5F58", start: 9000
   });
 
   /* ---------- Projects: a masonry wall ---------- */

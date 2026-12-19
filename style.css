@@ -11,13 +11,9 @@
   --accent: #B23A1A;
   --mark: #CDEBE5;
   --on-ink: #F4F1EA;
-  /* The hero's signal panel stays dark in both themes. */
-  --panel: #17140F;
-  --panel-cell: #221E18;
-  --panel-rule: #3A342B;
-  --panel-muted: #A39A8B;
-  --bar: #6B6358;
-  --bar-hot: #E0603B;
+  /* Hero waves: lagoon tones, kept apart from text colours and softer than them. */
+  --wave: #8FCFC4;
+  --wave-hot: #3FA596;
 
   --display: "Inter Tight", "Inter", system-ui, sans-serif;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -38,9 +34,8 @@
   --accent: #F0764B;
   --mark: #1F5048;
   --on-ink: #13110D;
-  --panel: #1D1A15;
-  --panel-cell: #26221B;
-  --panel-rule: #383229;
+  --wave: #2C5F58;
+  --wave-hot: #4FB3A4;
   color-scheme: dark;
 }
 
@@ -109,21 +104,19 @@ nav .btn { min-height: 2.5rem; padding: 0 1.1rem; font-weight: 500; }
 [data-theme="dark"] .theme-toggle .moon { display: block; }
 
 /* ---------- Hero ---------- */
-.hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(21rem, 100%), 1fr)); gap: clamp(2.5rem, 6vw, 4rem); align-items: center; padding-top: clamp(3.5rem, 9vw, 6rem); padding-bottom: clamp(3.5rem, 8vw, 5rem); }
-.hero h1 { margin-top: 1.25rem; font: 600 clamp(2.5rem, 5vw, 4rem)/1.04 var(--display); letter-spacing: -.035em; }
+.hero { position: relative; overflow: hidden; isolation: isolate; }
+.hero-inner { padding-top: clamp(4rem, 11vw, 8rem); padding-bottom: clamp(4rem, 10vw, 7rem); }
+/* Flowing lines drawn by assets/site.js, faded at the top and bottom. */
+.hero-waves {
+  position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+}
+.hero-waves path, .foot-waves path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.hero h1 { margin-top: 1.5rem; max-width: 15ch; font: 600 clamp(2.75rem, 7vw, 5.75rem)/1.02 var(--display); letter-spacing: -.04em; text-wrap: balance; }
 .hero h1 em { font-style: normal; color: var(--accent); }
-.lede { margin-top: 1.5rem; max-width: 31rem; font-size: 1.19rem; line-height: 1.55; color: var(--muted); }
+.lede { margin-top: 1.75rem; max-width: 34rem; font-size: 1.19rem; line-height: 1.55; color: var(--muted); }
 .cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
-
-.signal { background: var(--panel); color: #F4F1EA; border: 1px solid var(--panel-rule); border-radius: 16px; padding: 1.75rem; }
-.signal-io { display: flex; justify-content: space-between; gap: 1rem; font: .75rem var(--mono); color: var(--panel-muted); }
-.wave { display: flex; align-items: center; gap: 4px; height: 10rem; margin-top: 1.25rem; }
-.wave i { flex: 1; border-radius: 2px; background: var(--bar); transform-origin: center; animation: eq 2.6s ease-in-out infinite; }
-.wave i.hot { background: var(--bar-hot); }
-@keyframes eq { 0%, 100% { transform: scaleY(.55); } 50% { transform: scaleY(1); } }
-.channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin-top: 1.25rem; background: var(--panel-rule); border-radius: 8px; overflow: hidden; font-size: .9rem; }
-.channels li { background: var(--panel-cell); padding: .75rem .9rem; }
-.channels span { display: block; font: .7rem var(--mono); color: var(--panel-muted); }
 
 /* ---------- Sections ---------- */
 .section { padding-top: clamp(4rem, 8vw, 5.5rem); padding-bottom: clamp(4rem, 8vw, 5.5rem); }
@@ -279,10 +272,7 @@ nav .btn { min-height: 2.5rem; padding: 0 1.1rem; font-weight: 500; }
 .contact .btn:hover { background: #F0764B; color: #17140F; }
 .contact .btn-ghost { background: transparent; color: #F4F1EA; border-color: #4A4339; }
 .contact .btn-ghost:hover { background: #2A251E; }
-.foot-wave { display: flex; align-items: flex-end; gap: 3px; height: 2rem; margin-top: 5rem; }
-/* On narrow screens keep one bar in two so each still has width. */
-@media (max-width: 760px) { .foot-wave { gap: 2px; } .foot-wave i:nth-child(even) { display: none; } }
-.foot-wave i { flex: 1; background: #3A342B; }
+.foot-waves { display: block; width: 100%; height: 3rem; margin-top: 4.5rem; }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: 1.25rem 0 2.5rem; border-top: 1px solid #3A342B; font: .78rem var(--mono); color: #A39A8B; }
 
 /* ---------- Smaller screens ---------- */
@@ -308,5 +298,4 @@ nav .btn { min-height: 2.5rem; padding: 0 1.1rem; font-weight: 500; }
   body, .pin, .pin-media img, .btn { transition: none; }
   .pin:hover, .pin:focus-within { transform: none; }
   .focus[open], .focus[open]::backdrop, .focus-card.swap { animation: none; }
-  .wave i { animation: none; }
 }
