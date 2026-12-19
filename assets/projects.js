@@ -38,15 +38,6 @@ window.PROJECTS = [
     tools: "C++ · Crow · Python · ONNX Runtime · SpeechBrain"
   },
   {
-    name: "numcpp",
-    tags: ["systems", "cpp"],
-    desc: {
-      en: "The core of NumPy, rewritten from scratch in C++: n-dimensional arrays, broadcasting, indexing and slicing, element-wise operations and linear algebra. The kind of low-level code that numerical and AI software is built on.",
-      fr: "Le cœur de NumPy, réécrit de zéro en C++ : tableaux à n dimensions, broadcasting, indexation et découpage, opérations élément par élément et algèbre linéaire. Le genre de code bas niveau sur lequel reposent les logiciels de calcul et d'IA."
-    },
-    tools: "C++"
-  },
-  {
     name: "Solfa Scanner",
     tags: ["web", "ai", "documents"],
     image: {
