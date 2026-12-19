@@ -4,14 +4,14 @@
   var T = {
     en: {
       toDark: "Switch to dark mode", toLight: "Switch to light mode",
-      all: "All", list: "List", grid: "Grid",
+      all: "All",
       wip: "In progress",
       count: function (n, f) { return n + (n === 1 ? " project" : " projects") + (f ? " in " + f : ""); },
       more: function (n) { return "Show all " + n + " projects"; }, less: "Show fewer"
     },
     fr: {
       toDark: "Passer en mode sombre", toLight: "Passer en mode clair",
-      all: "Tous", list: "Liste", grid: "Grille",
+      all: "Tous",
       wip: "En cours",
       count: function (n, f) { return n + " projet" + (n === 1 ? "" : "s") + (f ? " · " + f : ""); },
       more: function (n) { return "Voir les " + n + " projets"; }, less: "Voir moins"
@@ -77,7 +77,7 @@
     return b;
   });
 
-  /* ---------- Projects ---------- */
+  /* ---------- Projects: a masonry wall ---------- */
   // Image paths in projects.js are relative to this script's folder (assets/).
   var script = document.currentScript;
   var assetsBase = script ? new URL(".", script.src).href : "";
@@ -85,41 +85,34 @@
   var data = window.PROJECTS || [];
   if (!mount || !data.length) return;
   var TAGS = window.TAGS || {};
-  var LIMIT = 6;
-  var state = { filter: null, view: "list", open: 0, all: false };
+  var LIMIT = 9;
+  var state = { filter: null, all: false };
 
   var countEl = document.getElementById("work-count");
   var filtersEl = el("div", "filters");
   filtersEl.setAttribute("role", "group");
-  var viewsEl = el("div", "views");
-  viewsEl.setAttribute("role", "group");
-  var bar = el("div", "work-tools");
-  bar.append(filtersEl, viewsEl);
-  var body = el("div");
+  filtersEl.setAttribute("aria-label", lang === "fr" ? "Filtrer les projets" : "Filter projects");
+  var wall = el("div", "wall");
   var moreBtn = el("button", "more-btn");
   moreBtn.type = "button";
   moreBtn.addEventListener("click", function () { state.all = !state.all; render(); });
   var footer = document.querySelector(".work-foot");
   if (footer) footer.prepend(moreBtn);
-  mount.replaceChildren(bar, body);
-
-  filtersEl.setAttribute("aria-label", lang === "fr" ? "Filtrer les projets" : "Filter projects");
-  viewsEl.setAttribute("aria-label", lang === "fr" ? "Affichage" : "Layout");
+  // The "your project could be next" link becomes the wall's last pin.
+  var nextLink = document.querySelector(".work-foot .next");
+  mount.replaceChildren(filtersEl, wall);
 
   function tagLabel(k) { return tr(TAGS[k]) || k; }
   // Redrawing replaces the buttons, so the clicked one gets focus back by its key.
   var focusKey = null;
-  function keyed(b, key, onClick) {
-    b.dataset.key = key;
-    b.addEventListener("click", function () { focusKey = key; onClick(); });
-    return b;
-  }
   function pressButton(key, cls, label, pressed, onClick, extra) {
     var b = el("button", cls, label);
     b.type = "button";
+    b.dataset.key = key;
     b.setAttribute("aria-pressed", pressed ? "true" : "false");
     if (extra) b.appendChild(extra);
-    return keyed(b, key, onClick);
+    b.addEventListener("click", function () { focusKey = key; onClick(); });
+    return b;
   }
   function tagList(p) {
     var ul = el("ul", "tags");
@@ -137,91 +130,112 @@
     });
     return d;
   }
-  function shot(p, cls) {
-    if (!p.image) return null;
-    var fig = el("figure", cls);
-    var img = el("img");
-    img.src = assetsBase + p.image.src;
-    img.alt = tr(p.image.alt) || "";
-    img.loading = "lazy";
-    img.decoding = "async";
-    img.width = 1600;
-    img.height = 1000;
-    fig.appendChild(img);
-    return fig;
-  }
   function status(p) { return p.status === "wip" ? el("span", "status", T.wip) : null; }
+
+  // The picture at the top of a pin: the project's screenshot at its own
+  // proportions, or, until it has one, a cover drawn from its name and tags.
+  var COVERS = ["ink", "accent", "lagoon"];
+  var SHAPES = ["4 / 5", "1 / 1", "5 / 6"];
+  function media(p, i) {
+    if (p.image) {
+      var fig = el("figure", "pin-media");
+      var img = el("img");
+      img.src = assetsBase + p.image.src;
+      img.alt = tr(p.image.alt) || "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.width = p.image.width || 1600;
+      img.height = p.image.height || 1000;
+      fig.appendChild(img);
+      return fig;
+    }
+    var cover = el("div", "pin-media cover cover-" + COVERS[i % COVERS.length]);
+    cover.setAttribute("aria-hidden", "true");
+    cover.style.aspectRatio = SHAPES[i % SHAPES.length];
+    var art = el("div", "cover-art " + (p.tags.indexOf("ai") !== -1 ? "art-wave" : "art-grid"));
+    var n = p.tags.indexOf("ai") !== -1 ? 28 : 48;
+    for (var k = 0; k < n; k++) {
+      var b = el("i");
+      if (p.tags.indexOf("ai") !== -1) b.style.height = Math.round(20 + Math.abs(Math.sin(k * 0.55 + i) * Math.cos(k * 0.21)) * 80) + "%";
+      else b.style.opacity = (0.15 + ((k * 7 + i * 3) % 10) / 12).toFixed(2);
+      art.appendChild(b);
+    }
+    cover.append(el("span", "cover-tag", tagLabel(p.tags[0])), art, el("span", "cover-name", tr(p.name)));
+    return cover;
+  }
+
+  function pin(p, i) {
+    var card = el("article", "pin");
+    card.appendChild(media(p, i));
+    var body = el("div", "pin-body");
+    var top = el("div", "pin-top");
+    top.appendChild(el("span", "", String(i + 1).padStart(2, "0")));
+    var s = status(p); if (s) top.appendChild(s);
+    // A drawn cover already shows the name large, so its title is kept for screen readers only.
+    body.append(top, el("h3", p.image ? "" : "visually-hidden", tr(p.name)), el("p", "pin-desc", tr(p.desc)), el("p", "tools", p.tools));
+    var l = links(p); if (l) body.appendChild(l);
+    body.appendChild(tagList(p));
+    card.appendChild(body);
+    return card;
+  }
+
+  function columnCount() {
+    var w = wall.clientWidth || mount.clientWidth;
+    return w >= 960 ? 3 : w >= 600 ? 2 : 1;
+  }
+
+  // Place each pin in the shortest column, Pinterest style, keeping the
+  // reading order left to right on the first row.
+  var cards = [];
+  var cols = 0;
+  function layout() {
+    cols = columnCount();
+    var columns = [];
+    for (var c = 0; c < cols; c++) columns.push(el("div", "wall-col"));
+    wall.replaceChildren.apply(wall, columns);
+    cards.forEach(function (card, idx) {
+      var target = columns[0];
+      if (idx < cols) target = columns[idx];
+      else columns.forEach(function (col) { if (col.offsetHeight < target.offsetHeight) target = col; });
+      target.appendChild(card);
+    });
+  }
 
   function render() {
     var items = data.map(function (p, i) { return { p: p, i: i }; });
     var matching = items.filter(function (it) { return !state.filter || it.p.tags.indexOf(state.filter) !== -1; });
     var shown = state.all ? matching : matching.slice(0, LIMIT);
 
-    // Filters: "All" plus each category that has at least one project.
-    filtersEl.replaceChildren(pressButton("f:all", "chip", T.all, !state.filter, function () { state.filter = null; state.open = -1; render(); }, el("small", "", String(data.length))));
+    filtersEl.replaceChildren(pressButton("f:all", "chip", T.all, !state.filter, function () { state.filter = null; render(); }, el("small", "", String(data.length))));
     (window.FILTERS || []).forEach(function (k) {
       var n = data.filter(function (p) { return p.tags.indexOf(k) !== -1; }).length;
       if (!n) return;
-      filtersEl.appendChild(pressButton("f:" + k, "chip", tagLabel(k), state.filter === k, function () { state.filter = k; state.open = -1; render(); }, el("small", "", String(n))));
+      filtersEl.appendChild(pressButton("f:" + k, "chip", tagLabel(k), state.filter === k, function () { state.filter = k; render(); }, el("small", "", String(n))));
     });
-    viewsEl.replaceChildren(
-      pressButton("v:list", "", T.list, state.view === "list", function () { state.view = "list"; render(); }),
-      pressButton("v:grid", "", T.grid, state.view === "grid", function () { state.view = "grid"; render(); })
-    );
     if (countEl) countEl.textContent = T.count(matching.length, state.filter ? tagLabel(state.filter) : "");
 
-    var listEl;
-    if (state.view === "list") {
-      listEl = el("ol", "list");
-      shown.forEach(function (it) {
-        var p = it.p, open = state.open === it.i, id = "project-" + it.i;
-        var li = el("li", open ? "open" : "");
-        var row = el("button", "row");
-        row.type = "button";
-        row.setAttribute("aria-expanded", open ? "true" : "false");
-        row.setAttribute("aria-controls", id);
-        var title = el("span", "title");
-        title.appendChild(el("span", "name", tr(p.name)));
-        var s = status(p); if (s) title.appendChild(s);
-        row.append(el("span", "num", String(it.i + 1).padStart(2, "0")), title, tagList(p), el("span", "sign"));
-        row.lastChild.setAttribute("aria-hidden", "true");
-        keyed(row, "r:" + it.i, function () { state.open = open ? -1 : it.i; render(); });
-        var detail = el("div", "detail");
-        detail.id = id;
-        detail.hidden = !open;
-        var side = el("div", "side");
-        side.appendChild(el("p", "tools", p.tools));
-        var l = links(p); if (l) side.appendChild(l);
-        side.appendChild(el("div", "rule"));
-        var f = shot(p, "shot"); if (f) detail.appendChild(f);
-        detail.append(el("p", "", tr(p.desc)), side);
-        li.append(row, detail);
-        listEl.appendChild(li);
-      });
-    } else {
-      listEl = el("ol", "grid");
-      shown.forEach(function (it) {
-        var p = it.p;
-        var card = el("li", "card");
-        var top = el("div", "card-top");
-        top.appendChild(el("span", "", String(it.i + 1).padStart(2, "0")));
-        var s = status(p); if (s) top.appendChild(s);
-        var f = shot(p, "shot"); if (f) card.appendChild(f);
-        card.append(top, el("h3", "", tr(p.name)), el("p", "", tr(p.desc)), el("p", "tools", p.tools));
-        var l = links(p); if (l) card.appendChild(l);
-        card.appendChild(tagList(p));
-        listEl.appendChild(card);
-      });
+    cards = shown.map(function (it) { return pin(it.p, it.i); });
+    if (nextLink) {
+      var nextPin = nextLink.cloneNode(true);
+      nextPin.className = "pin pin-next";
+      cards.push(nextPin);
     }
-    body.replaceChildren(listEl);
+    layout();
 
     moreBtn.hidden = matching.length <= LIMIT;
     moreBtn.textContent = state.all ? T.less : T.more(matching.length);
     if (focusKey) {
-      var f = mount.querySelector('[data-key="' + focusKey + '"]');
+      var f = filtersEl.querySelector('[data-key="' + focusKey + '"]');
       if (f) f.focus();
       focusKey = null;
     }
   }
+
+  if (nextLink) nextLink.remove();
   render();
+  var resizeTimer;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { if (columnCount() !== cols) layout(); }, 120);
+  });
 })();

@@ -8,7 +8,9 @@
     desc    { en, fr }
     tools   one line, shown as is
     links   optional: [{ label: { en, fr }, href }], e.g. code or live demo
-    image   optional: { src, alt: { en, fr } }, src relative to assets/
+    image   optional: { src, alt: { en, fr }, width, height }, src relative
+            to assets/; width and height are the file's pixel size (default 1600x1000)
+            so the wall can lay out before the picture loads.
             (a 1600 px wide WebP keeps the page light)
 
   A filter appears for each key in FILTERS once a project uses it.
@@ -49,6 +51,8 @@ window.PROJECTS = [
     tags: ["web", "ai", "documents"],
     image: {
       src: "projects/solfa-scanner.webp",
+      width: 1600,
+      height: 1000,
       alt: {
         en: "Solfa Scanner home page: \"Scan. Listen. Play.\" next to a sol-fa score and the player",
         fr: "Page d'accueil de Solfa Scanner : « Scannez. Écoutez. Jouez. » à côté d'une partition sol-fa et du lecteur"
