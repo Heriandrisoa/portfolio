@@ -100,18 +100,18 @@ h1 {
 }
 h1 .first { display: block; color: var(--accent); }
 .identity { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.25rem 2.5rem; }
-.badges { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; padding-bottom: .35rem; }
+.badges { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; padding-bottom: .35rem; }
 .badges li {
   display: inline-flex;
   align-items: center;
-  gap: .55rem;
-  padding: .4rem .9rem .4rem .75rem;
+  gap: .65rem;
+  padding: .55rem 1.2rem .55rem 1rem;
   border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
   border-radius: 999px;
-  font-size: .92rem;
+  font-size: 1.08rem;
   font-weight: 500;
 }
-.badges li::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); }
+.badges li::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: var(--accent); }
 .badges li:last-child::before { background: #2FA89A; }
 
 .quote {
