@@ -90,8 +90,6 @@ h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -.01em; }
 
 /* ---------- Hero ---------- */
 .hero { padding-top: clamp(4rem, 12vw, 9rem); padding-bottom: clamp(3rem, 8vw, 6rem); }
-.meta { display: flex; align-items: center; gap: .6rem; font: .85rem var(--mono); color: var(--muted); margin-bottom: 1.75rem; }
-.dot { width: .55rem; height: .55rem; border-radius: 50%; background: #3FA34D; }
 h1 {
   font-size: clamp(2.75rem, 9vw, 6.75rem);
   font-weight: 800;
