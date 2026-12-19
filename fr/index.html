@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mikajy Heriandrisoa · Développeur IA, vision par ordinateur &amp; backend</title>
+  <meta name="description" content="Développeur logiciel à Antananarivo : fonctionnalités d'IA, vision par ordinateur, backends et applications web en C++, Python et .NET.">
+  <meta property="og:title" content="Mikajy Heriandrisoa">
+  <meta property="og:description" content="IA, vision par ordinateur, backends et applications web en C++, Python et .NET.">
+  <meta property="og:url" content="https://mikajy.heriandrisoa.com/fr/">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="theme-color" content="#EEE9DC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15130F" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23B23A1A'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='19' font-weight='700' text-anchor='middle' fill='%23EEE9DC'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="alternate" hreflang="en" href="https://mikajy.heriandrisoa.com/">
+  <link rel="alternate" hreflang="fr" href="https://mikajy.heriandrisoa.com/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://mikajy.heriandrisoa.com/">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#">Mikajy H.</a>
+      <nav aria-label="Sections">
+        <a href="#services">Services</a>
+        <a href="#work">Projets</a>
+        <a href="#stack">Stack</a>
+        <a href="#about">À propos</a>
+        <a class="nav-cta" href="#contact">Contact</a>
+        <a class="lang" href="../" hreflang="en" lang="en" data-lang="en" aria-label="English version">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="wrap hero">
+      <p class="meta"><span class="dot" aria-hidden="true"></span>Disponible pour des missions freelance et des stages</p>
+      <h1><span class="first">Mikajy</span> Heriandrisoa</h1>
+      <p class="role">Développeur IA, vision par ordinateur &amp; backend</p>
+      <blockquote class="quote">
+        <p>«&nbsp;Mettre <em>la beauté de la technologie</em> au service de votre problème.&nbsp;»</p>
+      </blockquote>
+      <p class="lede">
+        Passionné par l'IA et le développement logiciel, je conçois des outils qui libèrent
+        les gens des tâches répétitives et chronophages, pour qu'ils puissent se concentrer
+        sur l'essentiel.
+      </p>
+      <p class="cta">
+        <a class="btn" href="#contact">Démarrer un projet</a>
+        <a href="#work">Voir mes projets</a>
+      </p>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="wrap block">
+      <div class="block-head">
+        <p class="label">Services</p>
+        <h2>Ce que je peux construire pour vous</h2>
+      </div>
+      <ul class="services">
+        <li>
+          <h3>IA &amp; vision par ordinateur</h3>
+          <p>Détection d'objets, reconnaissance faciale et vocale, traitement d'images. Je choisis ou j'entraîne le modèle, puis je le mets en production avec ONNX Runtime.</p>
+          <p class="tools">OpenCV · YOLO · SFace · SpeechBrain · TensorFlow</p>
+        </li>
+        <li>
+          <h3>Backends &amp; API</h3>
+          <p>Les API REST et les services sur lesquels reposent votre application ou votre modèle d'IA, avec une vraie base de données et un déploiement sous Docker.</p>
+          <p class="tools">FastAPI · ASP.NET Core · C++ Crow · PostgreSQL · MySQL</p>
+        </li>
+        <li>
+          <h3>Applications web</h3>
+          <p>Des interfaces dans lesquelles vos utilisateurs travaillent vraiment&nbsp;: tableaux de bord, parcours d'import et de validation, outils d'administration.</p>
+          <p class="tools">React · TypeScript · Node.js · Razor</p>
+        </li>
+        <li>
+          <h3>C++ haute performance</h3>
+          <p>Du code qui doit être rapide ou proche du matériel&nbsp;: bibliothèques numériques, serveurs d'inférence, traitement de données.</p>
+          <p class="tools">C++ moderne · Linux · Bash</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Projects -->
+    <section id="work" class="band">
+      <div class="wrap">
+        <div class="block-head">
+          <p class="label">Sélection</p>
+          <h2>Projets</h2>
+        </div>
+        <ol class="projects">
+          <li class="project">
+            <p class="kind">IA · Biométrie</p>
+            <h3>Authentification par signature vocale</h3>
+            <p>
+              Se connecter avec sa voix. Le système détecte quand quelqu'un parle, supprime
+              le bruit de fond, puis compare la voix à celle de l'utilisateur enregistré.
+              Les modèles SpeechBrain tournent avec ONNX Runtime dans un serveur C++ basé sur Crow.
+            </p>
+            <p class="tools">C++ · Crow · Python · ONNX Runtime · SpeechBrain</p>
+          </li>
+          <li class="project">
+            <p class="kind">Systèmes · C++</p>
+            <h3>numcpp</h3>
+            <p>
+              Le cœur de NumPy, réécrit de zéro en C++&nbsp;: tableaux à n dimensions,
+              broadcasting, indexation et découpage, opérations élément par élément et algèbre
+              linéaire. Le genre de code bas niveau sur lequel reposent les logiciels de calcul et d'IA.
+            </p>
+            <p class="tools">C++</p>
+          </li>
+          <li class="project">
+            <p class="kind">Application web · Lecture de documents <span class="tag">En cours</span></p>
+            <h3>Solfa Scanner</h3>
+            <p>
+              Transforme la photo d'une partition imprimée (en solfège tonic sol-fa) en musique
+              que l'on peut écouter. On prend une photo, on corrige les notes mal lues, puis on
+              écoute. Un analyseur Python construit un modèle structuré du chant, utilisé par
+              l'application React.
+            </p>
+            <p class="tools">React · TypeScript · Python · FastAPI · Pydantic</p>
+          </li>
+        </ol>
+        <p class="more">Plus de projets sur <a href="https://github.com/heriandrisoa">GitHub</a>.</p>
+      </div>
+    </section>
+
+    <!-- Tech stack -->
+    <section id="stack" class="wrap block">
+      <div class="block-head">
+        <p class="label">Stack technique</p>
+        <h2>Les outils avec lesquels je travaille</h2>
+      </div>
+      <div class="stack-grid">
+        <div class="stack-group">
+          <h3>Langages</h3>
+          <ul>
+            <li>C++</li>
+            <li>Python</li>
+            <li>C#</li>
+            <li>TypeScript</li>
+            <li>JavaScript</li>
+            <li>SQL</li>
+            <li>Bash</li>
+          </ul>
+        </div>
+        <div class="stack-group">
+          <h3>IA &amp; vision</h3>
+          <ul>
+            <li>OpenCV</li>
+            <li>YOLO</li>
+            <li>ONNX Runtime</li>
+            <li>SFace</li>
+            <li>SpeechBrain</li>
+            <li>TensorFlow</li>
+            <li>scikit-learn</li>
+          </ul>
+        </div>
+        <div class="stack-group">
+          <h3>Backend</h3>
+          <ul>
+            <li>FastAPI</li>
+            <li>Pydantic</li>
+            <li>ASP.NET Core</li>
+            <li>Node.js</li>
+            <li>C++ Crow</li>
+            <li>API REST</li>
+          </ul>
+        </div>
+        <div class="stack-group">
+          <h3>Frontend</h3>
+          <ul>
+            <li>React</li>
+            <li>TypeScript</li>
+            <li>Razor</li>
+          </ul>
+        </div>
+        <div class="stack-group">
+          <h3>Données</h3>
+          <ul>
+            <li>PostgreSQL</li>
+            <li>MySQL</li>
+            <li>NumPy</li>
+            <li>Pandas</li>
+            <li>Matplotlib</li>
+          </ul>
+        </div>
+        <div class="stack-group">
+          <h3>Outils</h3>
+          <ul>
+            <li>Linux</li>
+            <li>Git</li>
+            <li>Docker</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="wrap block">
+      <div class="block-head">
+        <p class="label">À propos</p>
+        <h2>Avec qui vous allez travailler</h2>
+      </div>
+      <div class="about">
+        <div class="prose">
+          <p>
+            Je termine une Licence en informatique (L3, parcours développement logiciel)
+            à l'Université d'Antananarivo, avec un diplôme prévu en 2026.
+          </p>
+          <p>
+            J'aime comprendre un système jusque dans ses fondations&nbsp;: c'est pour cela que
+            j'ai réécrit NumPy au lieu de simplement l'utiliser. Sur un projet, cela me permet
+            d'intervenir à tous les niveaux&nbsp;: le modèle, le serveur qui l'exécute et
+            l'interface qu'utilisent les gens.
+          </p>
+        </div>
+        <dl class="facts">
+          <div><dt>Basé à</dt><dd>Antananarivo, Madagascar</dd></div>
+          <div><dt>Langues</dt><dd>Malgache, français, anglais</dd></div>
+          <div><dt>Formation</dt><dd>Licence 3 Informatique, Université d'Antananarivo (2026)<br>Baccalauréat série S, mention Bien</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="wrap contact">
+      <p class="label">Contact</p>
+      <h2>Un projet en tête&nbsp;?</h2>
+      <p class="lede">Dites-moi ce dont vous avez besoin. Je vous répondrai avec la façon dont je l'aborderais.</p>
+      <p class="cta">
+        <a class="btn" href="mailto:lalymikajy@gmail.com">lalymikajy@gmail.com</a>
+        <a href="https://github.com/heriandrisoa">github.com/heriandrisoa</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>© 2026 Mikajy Heriandrisoa</p>
+    <p>Antananarivo, Madagascar</p>
+  </footer>
+
+  <script>
+    // Remember an explicit language choice so the auto-redirect never overrides it.
+    document.querySelectorAll("[data-lang]").forEach(function (a) {
+      a.addEventListener("click", function () { try { localStorage.setItem("lang", a.dataset.lang); } catch (e) {} });
+    });
+  </script>
+</body>
+</html>

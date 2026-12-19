@@ -69,6 +69,7 @@ ul, ol { padding: 0; list-style: none; }
 nav { display: flex; align-items: center; gap: 1.5rem; }
 nav a { font-size: .92rem; text-decoration: none; }
 .nav-cta { padding: .35rem .8rem; background: var(--ink); color: var(--bg); }
+.lang { font: 700 .8rem var(--mono); padding: .3rem .5rem; border: 1px solid var(--ink); }
 
 /* ---------- Shared pieces ---------- */
 .label { font: .8rem var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .08em; margin-bottom: .75rem; }
@@ -163,7 +164,7 @@ h1 .first { display: block; color: var(--accent); }
   .services { grid-template-columns: 1fr; }
   .services li, .services li:nth-child(even) { padding: 1.5rem 0; border-left: 0; }
   nav { gap: 1rem; }
-  nav a:not(.nav-cta) { display: none; }
+  nav a:not(.nav-cta):not(.lang) { display: none; }
   .facts div { grid-template-columns: 1fr; gap: .2rem; }
 }
 

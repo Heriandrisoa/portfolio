@@ -11,7 +11,16 @@
   <meta name="theme-color" content="#EEE9DC" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15130F" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23B23A1A'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='19' font-weight='700' text-anchor='middle' fill='%23EEE9DC'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="alternate" hreflang="en" href="https://mikajy.heriandrisoa.com/">
+  <link rel="alternate" hreflang="fr" href="https://mikajy.heriandrisoa.com/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://mikajy.heriandrisoa.com/">
   <link rel="stylesheet" href="style.css">
+  <script>
+    // First visit from a French-language browser: show the French page.
+    try {
+      if (!localStorage.getItem("lang") && /^fr\b/i.test(navigator.language || "")) location.replace("fr/");
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -25,6 +34,7 @@
         <a href="#stack">Stack</a>
         <a href="#about">About</a>
         <a class="nav-cta" href="#contact">Contact</a>
+        <a class="lang" href="fr/" hreflang="fr" lang="fr" data-lang="fr" aria-label="Version française">FR</a>
       </nav>
     </div>
   </header>
@@ -213,7 +223,8 @@
         <dl class="facts">
           <div><dt>Based in</dt><dd>Antananarivo, Madagascar</dd></div>
           <div><dt>Languages</dt><dd>Malagasy, French, English</dd></div>
-          <div><dt>Education</dt><dd>Licence 3 Computer Science, Université d'Antananarivo (2026)<br>Baccalauréat S, Mention Bien</dd></div>        </dl>
+          <div><dt>Education</dt><dd>Licence 3 Computer Science, Université d'Antananarivo (2026)<br>Baccalauréat S, Mention Bien</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -233,5 +244,12 @@
     <p>© 2026 Mikajy Heriandrisoa</p>
     <p>Antananarivo, Madagascar</p>
   </footer>
+
+  <script>
+    // Remember an explicit language choice so the auto-redirect never overrides it.
+    document.querySelectorAll("[data-lang]").forEach(function (a) {
+      a.addEventListener("click", function () { try { localStorage.setItem("lang", a.dataset.lang); } catch (e) {} });
+    });
+  </script>
 </body>
 </html>
