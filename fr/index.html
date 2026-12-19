@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mikajy Heriandrisoa · Développeur full-stack &amp; IA</title>
+  <meta name="description" content="Développeur full-stack et IA à Antananarivo : applications web avec IA intégrée, vision par ordinateur et automatisation.">
+  <meta property="og:title" content="Mikajy Heriandrisoa">
+  <meta property="og:description" content="Applications web avec IA intégrée, vision par ordinateur et automatisation.">
+  <meta property="og:url" content="https://mikajy.heriandrisoa.com/fr/">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="theme-color" content="#F4F1EA">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317140F'/%3E%3Cg fill='%23E0603B'%3E%3Crect x='8' y='13' width='3' height='6'/%3E%3Crect x='13' y='7' width='3' height='18'/%3E%3Crect x='18' y='11' width='3' height='10'/%3E%3Crect x='23' y='9' width='3' height='14'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="alternate" hreflang="en" href="https://mikajy.heriandrisoa.com/">
+  <link rel="alternate" hreflang="fr" href="https://mikajy.heriandrisoa.com/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://mikajy.heriandrisoa.com/">
+  <script>
+    // Apply the saved theme, or the system one, before the page paints.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "dark" && t !== "light") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true"><i style="height:8px"></i><i style="height:18px"></i><i style="height:12px"></i><i style="height:15px"></i></span>Mikajy Heriandrisoa</a>
+      <nav aria-label="Sections">
+        <a class="hide-sm" href="#services">Services</a>
+        <a class="hide-sm" href="#work">Projets</a>
+        <a class="hide-sm" href="#stack">Stack</a>
+        <a class="hide-sm" href="#about">À propos</a>
+        <a class="btn" href="#contact">Contact</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Passer en mode sombre"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+        <a class="lang" href="../index.html" hreflang="en" lang="en" data-lang="en" aria-label="English version">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <canvas class="hero-waves" aria-hidden="true"></canvas>
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Full-stack · Ingénierie IA · DevOps</p>
+        <h1>Mettre la beauté de la technologie au service de <em>votre problème.</em></h1>
+        <p class="lede">Passionné par l'IA et le développement logiciel, je conçois des outils qui libèrent les gens des tâches répétitives et chronophages, pour qu'ils puissent se concentrer sur l'essentiel.</p>
+        <p class="cta">
+          <a class="btn" href="#contact">Démarrer un projet</a>
+          <a class="btn btn-ghost" href="#work">Voir mes projets</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="ruled">
+      <div class="wrap section">
+        <div class="section-head">
+          <h2>Ce que je peux construire pour vous</h2>
+          <p>Chaque service existe seul, ou ils se combinent en un seul produit.</p>
+        </div>
+        <ul class="services">
+        <li>
+          <p class="no">01 <span class="meter" aria-hidden="true"><i style="height:4px"></i><i style="height:7px"></i><i style="height:10px"></i><i style="height:12px"></i><i style="height:14px"></i><i style="height:16px"></i></span></p>
+          <h3>Applications full-stack, livrées</h3>
+          <p>Web, mobile ou desktop. Je conçois, développe et livre l'application entière, de l'interface au serveur et à la base de données, jusqu'à ce qu'elle soit entre les mains de vos utilisateurs.</p>
+          <p class="tools">React · TypeScript · FastAPI · ASP.NET Core · PostgreSQL · Docker</p>
+        </li>
+        <li>
+          <p class="no">02 <span class="meter" aria-hidden="true"><i style="height:4px"></i><i style="height:7px"></i><i style="height:10px"></i><i style="height:12px"></i><i style="height:14px"></i><i style="height:16px"></i></span></p>
+          <h3>Conception &amp; intégration d'IA</h3>
+          <p>Je conçois et j'entraîne des modèles d'IA adaptés à votre problème, de la vision par ordinateur à la voix et à la lecture de documents, puis je les intègre là où ils sont utiles&nbsp;: dans votre produit actuel, ou dans un nouveau.</p>
+          <p class="tools">OpenCV · YOLO · SpeechBrain · TensorFlow · ONNX Runtime</p>
+        </li>
+        <li>
+          <p class="no">03 <span class="meter" aria-hidden="true"><i style="height:4px"></i><i style="height:7px"></i><i style="height:10px"></i><i style="height:12px"></i><i style="height:14px"></i><i style="height:16px"></i></span></p>
+          <h3>Automatisation</h3>
+          <p>Des workflows qui relient les outils que vous utilisez déjà (e-mail, tableurs, CRM, messagerie) pour que les tâches se fassent toutes seules. Construits avec n8n, avec de l'IA là où elle aide, en autonomie ou aux côtés de votre application.</p>
+          <p class="tools">n8n · Webhooks · API REST · Python · Docker</p>
+        </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Projects: the list lives in assets/projects.js -->
+    <section id="work" class="band">
+      <div class="wrap section">
+        <div class="section-head">
+          <div>
+            <h2>Quelques-uns de mes projets</h2>
+            <p id="work-count"></p>
+          </div>
+          <a href="https://github.com/heriandrisoa">Plus sur GitHub →</a>
+        </div>
+        <div id="projects">
+          <noscript><p>Voir mes projets sur <a href="https://github.com/heriandrisoa">GitHub</a>.</p></noscript>
+        </div>
+        <div class="work-foot">
+          <a class="next" href="#contact">Votre projet pourrait être le prochain <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech stack -->
+    <section id="stack">
+      <div class="wrap section">
+        <div class="section-head">
+          <h2>Les outils avec lesquels je travaille</h2>
+        </div>
+        <div class="stack">
+        <div class="stack-row">
+          <h3>Langages</h3>
+          <ul class="chips">
+            <li><img class="ico" src="../assets/icons/cplusplus.svg" alt="" width="20" height="20" loading="lazy">C++</li>
+            <li><img class="ico" src="../assets/icons/python.svg" alt="" width="20" height="20" loading="lazy">Python</li>
+            <li><img class="ico" src="../assets/icons/csharp.svg" alt="" width="20" height="20" loading="lazy">C#</li>
+            <li><img class="ico" src="../assets/icons/typescript.svg" alt="" width="20" height="20" loading="lazy">TypeScript</li>
+            <li><img class="ico" src="../assets/icons/javascript.svg" alt="" width="20" height="20" loading="lazy">JavaScript</li>
+            <li><span class="ico mono" aria-hidden="true">SQL</span>SQL</li>
+            <li><img class="ico" src="../assets/icons/bash.svg" alt="" width="20" height="20" loading="lazy">Bash</li>
+          </ul>
+        </div>
+        <div class="stack-row">
+          <h3>IA &amp; vision</h3>
+          <ul class="chips">
+            <li><img class="ico" src="../assets/icons/opencv.svg" alt="" width="20" height="20" loading="lazy">OpenCV</li>
+            <li><span class="ico mono" aria-hidden="true">YO</span>YOLO</li>
+            <li><span class="ico mono" aria-hidden="true">ON</span>ONNX Runtime</li>
+            <li><span class="ico mono" aria-hidden="true">SF</span>SFace</li>
+            <li><span class="ico mono" aria-hidden="true">SB</span>SpeechBrain</li>
+            <li><img class="ico" src="../assets/icons/tensorflow.svg" alt="" width="20" height="20" loading="lazy">TensorFlow</li>
+            <li><img class="ico" src="../assets/icons/scikitlearn.svg" alt="" width="20" height="20" loading="lazy">scikit-learn</li>
+          </ul>
+        </div>
+        <div class="stack-row">
+          <h3>Backend</h3>
+          <ul class="chips">
+            <li><img class="ico" src="../assets/icons/fastapi.svg" alt="" width="20" height="20" loading="lazy">FastAPI</li>
+            <li><span class="ico mono" aria-hidden="true">Py</span>Pydantic</li>
+            <li><img class="ico" src="../assets/icons/dotnetcore.svg" alt="" width="20" height="20" loading="lazy">ASP.NET Core</li>
+            <li><img class="ico" src="../assets/icons/nodejs.svg" alt="" width="20" height="20" loading="lazy">Node.js</li>
+            <li><span class="ico mono" aria-hidden="true">Cr</span>Crow (C++)</li>
+            <li><span class="ico mono" aria-hidden="true">API</span>API REST</li>
+          </ul>
+        </div>
+        <div class="stack-row">
+          <h3>Frontend</h3>
+          <ul class="chips">
+            <li><img class="ico" src="../assets/icons/react.svg" alt="" width="20" height="20" loading="lazy">React</li>
+            <li><img class="ico" src="../assets/icons/typescript.svg" alt="" width="20" height="20" loading="lazy">TypeScript</li>
+            <li><img class="ico" src="../assets/icons/dotnetcore.svg" alt="" width="20" height="20" loading="lazy">Razor</li>
+          </ul>
+        </div>
+        <div class="stack-row">
+          <h3>Données</h3>
+          <ul class="chips">
+            <li><img class="ico" src="../assets/icons/postgresql.svg" alt="" width="20" height="20" loading="lazy">PostgreSQL</li>
+            <li><img class="ico" src="../assets/icons/mysql.svg" alt="" width="20" height="20" loading="lazy">MySQL</li>
+            <li><img class="ico" src="../assets/icons/numpy.svg" alt="" width="20" height="20" loading="lazy">NumPy</li>
+            <li><img class="ico" src="../assets/icons/pandas.svg" alt="" width="20" height="20" loading="lazy">Pandas</li>
+            <li><img class="ico" src="../assets/icons/matplotlib.svg" alt="" width="20" height="20" loading="lazy">Matplotlib</li>
+          </ul>
+        </div>
+        <div class="stack-row">
+          <h3>Outils</h3>
+          <ul class="chips">
+            <li><img class="ico" src="../assets/icons/linux.svg" alt="" width="20" height="20" loading="lazy">Linux</li>
+            <li><img class="ico" src="../assets/icons/git.svg" alt="" width="20" height="20" loading="lazy">Git</li>
+            <li><img class="ico" src="../assets/icons/docker.svg" alt="" width="20" height="20" loading="lazy">Docker</li>
+            <li><img class="ico" src="../assets/icons/n8n.svg" alt="" width="20" height="20" loading="lazy">n8n</li>
+          </ul>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About + education -->
+    <section id="about" class="ruled">
+      <div class="wrap section about">
+        <div>
+          <h2>Avec qui vous allez travailler</h2>
+          <p class="prose">J'aime imaginer des solutions à la fois fiables et originales. Sur chaque projet, je pars d'une base solide qui répond précisément à votre besoin, puis je cherche la touche d'innovation qui fera la différence.</p>
+          <dl class="facts">
+          <div><dt>Basé à</dt><dd>Antananarivo, Madagascar</dd></div>
+          <div><dt>Langues</dt><dd>Malgache, français, anglais</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h2 class="eyebrow" id="path">Parcours</h2>
+          <ol class="path">
+          <li>
+            <p class="when">2026</p>
+            <div>
+              <h3>Licence en Informatique</h3>
+              <p>Licence MISA, parcours développement logiciel. Université d'Antananarivo, Mention Informatique et Technologie.</p>
+            </div>
+          </li>
+          <li>
+            <p class="when">2022</p>
+            <div>
+              <h3>Baccalauréat série S</h3>
+              <p>Série scientifique, mention Bien.</p>
+            </div>
+          </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <div class="inner">
+          <div>
+            <h2>Un projet en tête&nbsp;?</h2>
+            <p>Dites-moi ce dont vous avez besoin. Je vous répondrai avec la façon dont je l'aborderais.</p>
+          </div>
+          <p class="cta">
+            <a class="btn" href="mailto:lalymikajy@gmail.com">lalymikajy@gmail.com</a>
+            <a class="btn btn-ghost" href="tel:+261347024259">+261 34 70 242 59</a>
+            <a class="btn btn-ghost" href="https://github.com/heriandrisoa">GitHub</a>
+          </p>
+        </div>
+        <footer class="foot">
+          <p>© 2026 Mikajy Heriandrisoa</p>
+          <p>Antananarivo, Madagascar</p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="../assets/projects.js"></script>
+  <script src="../assets/site.js"></script>
+</body>
+</html>
