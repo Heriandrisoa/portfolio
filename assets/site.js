@@ -78,6 +78,9 @@
   });
 
   /* ---------- Projects ---------- */
+  // Image paths in projects.js are relative to this script's folder (assets/).
+  var script = document.currentScript;
+  var assetsBase = script ? new URL(".", script.src).href : "";
   var mount = document.getElementById("projects");
   var data = window.PROJECTS || [];
   if (!mount || !data.length) return;
@@ -134,6 +137,19 @@
     });
     return d;
   }
+  function shot(p, cls) {
+    if (!p.image) return null;
+    var fig = el("figure", cls);
+    var img = el("img");
+    img.src = assetsBase + p.image.src;
+    img.alt = tr(p.image.alt) || "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.width = 1600;
+    img.height = 1000;
+    fig.appendChild(img);
+    return fig;
+  }
   function status(p) { return p.status === "wip" ? el("span", "status", T.wip) : null; }
 
   function render() {
@@ -177,6 +193,7 @@
         side.appendChild(el("p", "tools", p.tools));
         var l = links(p); if (l) side.appendChild(l);
         side.appendChild(el("div", "rule"));
+        var f = shot(p, "shot"); if (f) detail.appendChild(f);
         detail.append(el("p", "", tr(p.desc)), side);
         li.append(row, detail);
         listEl.appendChild(li);
@@ -189,6 +206,7 @@
         var top = el("div", "card-top");
         top.appendChild(el("span", "", String(it.i + 1).padStart(2, "0")));
         var s = status(p); if (s) top.appendChild(s);
+        var f = shot(p, "shot"); if (f) card.appendChild(f);
         card.append(top, el("h3", "", tr(p.name)), el("p", "", tr(p.desc)), el("p", "tools", p.tools));
         var l = links(p); if (l) card.appendChild(l);
         card.appendChild(tagList(p));

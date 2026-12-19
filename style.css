@@ -176,7 +176,12 @@ nav .btn { min-height: 2.5rem; padding: 0 1.1rem; font-weight: 500; }
 .open .row .sign::before { content: "−"; }
 .detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 1rem 3rem; padding: 0 3.75rem 1.75rem 4.5rem; }
 .detail[hidden] { display: none; }
-.detail p:first-child { color: var(--text); line-height: 1.6; }
+.shot { margin: 0; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: #F7F8F9; }
+.shot img { display: block; width: 100%; height: auto; }
+.detail .shot { grid-column: 1 / -1; }
+.card .shot { margin: -1.5rem -1.5rem .25rem; border-width: 0 0 1px; border-radius: 12px 12px 0 0; aspect-ratio: 16 / 10; }
+.card .shot img { height: 100%; object-fit: cover; object-position: left top; }
+.detail p:first-of-type { color: var(--text); line-height: 1.6; }
 .detail .side { display: flex; flex-direction: column; gap: .85rem; }
 .detail .tools { color: var(--accent); }
 .detail .links { display: flex; flex-wrap: wrap; gap: 1rem; font-weight: 500; }

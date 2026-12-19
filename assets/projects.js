@@ -8,6 +8,8 @@
     desc    { en, fr }
     tools   one line, shown as is
     links   optional: [{ label: { en, fr }, href }], e.g. code or live demo
+    image   optional: { src, alt: { en, fr } }, src relative to assets/
+            (a 1600 px wide WebP keeps the page light)
 
   A filter appears for each key in FILTERS once a project uses it.
 */
@@ -45,7 +47,13 @@ window.PROJECTS = [
   {
     name: "Solfa Scanner",
     tags: ["web", "ai", "documents"],
-    status: "wip",
+    image: {
+      src: "projects/solfa-scanner.webp",
+      alt: {
+        en: "Solfa Scanner home page: \"Scan. Listen. Play.\" next to a sol-fa score and the player",
+        fr: "Page d'accueil de Solfa Scanner : « Scannez. Écoutez. Jouez. » à côté d'une partition sol-fa et du lecteur"
+      }
+    },
     desc: {
       en: "Turns a photo of printed sheet music (tonic sol-fa) into music you can play. Users take a picture, correct any misread notes, and listen. A Python parser builds a structured song model that the React app uses.",
       fr: "Transforme la photo d'une partition imprimée (en solfège tonic sol-fa) en musique que l'on peut écouter. On prend une photo, on corrige les notes mal lues, puis on écoute. Un analyseur Python construit un modèle structuré du chant, utilisé par l'application React."
