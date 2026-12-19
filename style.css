@@ -137,9 +137,31 @@ h1 .first { display: block; color: var(--accent); }
 .more { margin-top: 2rem; color: var(--muted); }
 
 /* ---------- Tech stack ---------- */
-.stack-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 2rem; }
-.stack-group h3 { font: .8rem var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .08em; padding-bottom: .6rem; border-bottom: 2px solid var(--ink); }
-.stack-group li { padding: .55rem 0; border-bottom: 1px solid var(--rule); font-size: 1.05rem; }
+.stack { border-top: 1px solid var(--rule); }
+.stack-row { display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem; align-items: start; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+.stack-row h3 { font: .8rem var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .08em; padding-top: .55rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .3rem .7rem .3rem .35rem;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  font-size: .92rem;
+  line-height: 1.2;
+}
+/* Icons sit on a light tile so dark logos stay visible in dark mode. */
+.ico { width: 1.6rem; height: 1.6rem; padding: .2rem; background: #F6F2E9; border-radius: 3px; flex: none; }
+.ico.mono {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  background: var(--accent);
+  color: var(--btn-ink);
+  font: 700 .6rem var(--mono);
+  letter-spacing: -.02em;
+}
 .block + .block { padding-top: 0; }
 
 /* ---------- About ---------- */
@@ -186,7 +208,6 @@ h1 .first { display: block; color: var(--accent); }
   .services li + li { border-top: 1px solid var(--rule); }
   .projects { grid-template-columns: 1fr; }
   .about { grid-template-columns: 1fr; }
-  .stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 640px) {
@@ -194,6 +215,8 @@ h1 .first { display: block; color: var(--accent); }
   nav a:not(.nav-cta):not(.lang) { display: none; }
   .facts div { grid-template-columns: 1fr; gap: .2rem; }
   .path li { grid-template-columns: 1fr; }
+  .stack-row { grid-template-columns: 1fr; gap: .6rem; }
+  .stack-row h3 { padding-top: 0; }
   .path .when { text-align: left; padding: 0 0 .4rem 2rem; border-left: 2px solid var(--rule); }
   .path li:last-child .when { border-left-color: var(--rule); }
 }
