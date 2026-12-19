@@ -280,6 +280,8 @@ nav .btn { min-height: 2.5rem; padding: 0 1.1rem; font-weight: 500; }
 .contact .btn-ghost { background: transparent; color: #F4F1EA; border-color: #4A4339; }
 .contact .btn-ghost:hover { background: #2A251E; }
 .foot-wave { display: flex; align-items: flex-end; gap: 3px; height: 2rem; margin-top: 5rem; }
+/* On narrow screens keep one bar in two so each still has width. */
+@media (max-width: 760px) { .foot-wave { gap: 2px; } .foot-wave i:nth-child(even) { display: none; } }
 .foot-wave i { flex: 1; background: #3A342B; }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: 1.25rem 0 2.5rem; border-top: 1px solid #3A342B; font: .78rem var(--mono); color: #A39A8B; }
 
