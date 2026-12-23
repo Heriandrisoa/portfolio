@@ -37,7 +37,6 @@ window.PROJECTS = [
   {
     name: "Ember",
     tags: ["desktop", "mobile"],
-    status: "wip",
     image: {
       src: "projects/ember-cover.webp",
       width: 1200,
