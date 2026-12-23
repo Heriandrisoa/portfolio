@@ -212,7 +212,9 @@
   if (footer) footer.prepend(moreBtn);
   // The "your project could be next" link becomes the wall's last pin.
   var nextLink = document.querySelector(".work-foot .next");
-  mount.replaceChildren(filtersEl, wall);
+  // Filters only help once there is something to sort through.
+  if (data.length < 6) mount.replaceChildren(wall);
+  else mount.replaceChildren(filtersEl, wall);
 
   function tagLabel(k) { return tr(TAGS[k]) || k; }
   // Redrawing replaces the buttons, so the clicked one gets focus back by its key.
@@ -387,6 +389,16 @@
   dialog.addEventListener("close", function () {
     document.documentElement.classList.remove("has-focus");
     if (returnTo && document.contains(returnTo)) returnTo.focus();
+  });
+  // The pictures in the hero open their project, instead of only scrolling to the list.
+  document.querySelectorAll("[data-project]").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      var i = data.findIndex(function (p) { return p.name === link.dataset.project; });
+      if (i === -1 || shownIdx.indexOf(i) === -1) return;
+      e.preventDefault();
+      openFocus(i, link);
+    });
   });
   closeBtn.addEventListener("click", closeFocus);
   prevBtn.addEventListener("click", function () { step(-1); });
