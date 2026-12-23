@@ -144,17 +144,6 @@ nav .btn { min-height: 2.5rem; padding: 0 1.1rem; font-weight: 500; }
 .services p:not(.tools) { color: var(--text); line-height: 1.6; }
 .services .tools { margin-top: auto; }
 
-/* Featured project: a poster, then three details. */
-.feature-head { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: 1.5rem clamp(2rem, 6vw, 5rem); align-items: start; margin-bottom: 3rem; }
-.feature-head h2 { text-wrap: balance; }
-.feature-head .status { display: inline-block; margin-top: 1.25rem; }
-.feature-text { display: grid; gap: 1rem; color: var(--text); }
-.feature-image { display: block; width: 100%; height: auto; border-radius: 18px; }
-.feature-points { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 2.25rem 1.25rem; margin-top: 1.25rem; }
-.feature-points img { display: block; width: 100%; height: auto; border-radius: 18px; outline: 1px solid var(--rule); outline-offset: -1px; }
-.feature-points h3 { margin-top: 1.25rem; font-size: 1.375rem; }
-.feature-points p { margin-top: .5rem; color: var(--text); }
-
 /* Work */
 .band { background: var(--surface); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
 .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.75rem; }
@@ -235,6 +224,14 @@ nav .btn { min-height: 2.5rem; padding: 0 1.1rem; font-weight: 500; }
 .focus-info .pin-top { padding-right: 2.25rem; }
 .focus-desc { font-size: 1.05rem; line-height: 1.65; color: var(--text); }
 .focus-info .links { display: flex; flex-wrap: wrap; gap: 1rem; font-weight: 500; }
+/* A project with details: its pictures scroll beside the text. */
+.focus-card.has-details { height: calc(100vh - 2rem); grid-template-rows: minmax(0, 1fr); }
+.has-details .focus-stage { display: block; overflow-y: auto; overscroll-behavior: contain; padding: 1.25rem; }
+.focus-stage:focus-visible { outline-offset: -4px; }
+.focus-poster, .focus-detail img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.focus-detail { margin-top: 2rem; }
+.focus-detail h4 { margin: 1rem 0 0; font: 600 1.25rem/1.2 var(--display); letter-spacing: -.02em; }
+.focus-detail p { margin-top: .4rem; color: var(--text); }
 .focus-close, .focus-nav { position: absolute; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid var(--rule-strong); background: var(--bg); color: var(--ink); font-size: 1.25rem; cursor: pointer; transition: transform .2s, background-color .2s; }
 .focus-close { top: .9rem; right: .9rem; z-index: 3; font-size: 1.6rem; }
 .focus-nav { top: 50%; transform: translateY(-50%); }
@@ -310,6 +307,9 @@ nav .btn { min-height: 2.5rem; padding: 0 1.1rem; font-weight: 500; }
   .focus-prev { left: auto; right: 4.25rem; }
   .focus-next { right: .9rem; }
   .focus-info { padding-bottom: 4.5rem; }
+  .focus-card.has-details { height: auto; grid-template-rows: none; }
+  .has-details .focus-info { order: -1; padding-bottom: 1rem; }
+  .has-details .focus-stage { overflow: visible; padding-bottom: 5rem; }
   .stack-row h3 { padding-top: 0; }
   .facts div { grid-template-columns: 1fr; gap: .2rem; }
 }

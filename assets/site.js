@@ -252,7 +252,7 @@
     if (p.image) {
       var fig = el("figure", "pin-media");
       var img = el("img");
-      img.src = assetsBase + p.image.src;
+      img.src = assetsBase + tr(p.image.src);
       img.alt = tr(p.image.alt) || "";
       img.loading = "lazy";
       img.decoding = "async";
@@ -274,6 +274,26 @@
     }
     cover.append(el("span", "cover-tag", tagLabel(p.tags[0])), art, el("span", "cover-name", tr(p.name)));
     return cover;
+  }
+
+  // What the focus view shows beside the text: the picture, or, for a project
+  // with details, its poster and each detail one under the other.
+  function picture(d, cls) {
+    var img = el("img", cls);
+    img.src = assetsBase + tr(d.src);
+    img.alt = tr(d.alt) || "";
+    img.width = d.width || 1200;
+    img.height = d.height || 900;
+    return img;
+  }
+  function details(p) {
+    var parts = p.poster ? [picture(p.poster, "focus-poster")] : [];
+    p.details.forEach(function (d) {
+      var s = el("section", "focus-detail");
+      s.append(picture(d), el("h4", "", tr(d.title)), el("p", "", tr(d.text)));
+      parts.push(s);
+    });
+    return parts;
   }
 
   function pin(p, i) {
@@ -322,10 +342,20 @@
   var returnTo = null;
   function fillFocus() {
     var i = shownIdx[focusAt], p = data[i];
-    var m = media(p, i);
-    m.classList.add("focus-media");
-    if (m.tagName === "FIGURE") m.querySelector("img").loading = "eager";
-    focusStage.replaceChildren(m);
+    focusCard.classList.toggle("has-details", !!p.details);
+    if (p.details) {
+      focusStage.replaceChildren.apply(focusStage, details(p));
+      focusStage.tabIndex = 0; // so the pictures can be scrolled with the keyboard
+      focusStage.setAttribute("role", "region");
+      focusStage.setAttribute("aria-label", tr(p.name));
+    } else {
+      var m = media(p, i);
+      m.classList.add("focus-media");
+      if (m.tagName === "FIGURE") m.querySelector("img").loading = "eager";
+      focusStage.replaceChildren(m);
+      ["tabindex", "role", "aria-label"].forEach(function (a) { focusStage.removeAttribute(a); });
+    }
+    focusStage.scrollTop = focusCard.scrollTop = focusInfo.scrollTop = 0;
     var top = el("div", "pin-top");
     top.appendChild(el("span", "", String(i + 1).padStart(2, "0") + " / " + String(data.length).padStart(2, "0")));
     var s = status(p); if (s) top.appendChild(s);
