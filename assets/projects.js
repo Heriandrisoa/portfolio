@@ -18,6 +18,8 @@
 window.TAGS = {
   ai: { en: "AI", fr: "IA" },
   web: { en: "Web app", fr: "Application web" },
+  desktop: { en: "Desktop app", fr: "Application de bureau" },
+  mobile: { en: "Mobile app", fr: "Application mobile" },
   systems: { en: "Systems", fr: "Systèmes" },
   automation: { en: "Automation", fr: "Automatisation" },
   biometrics: { en: "Biometrics", fr: "Biométrie" },
@@ -25,9 +27,28 @@ window.TAGS = {
   cpp: { en: "C++", fr: "C++" }
 };
 
-window.FILTERS = ["ai", "web", "systems", "automation"];
+window.FILTERS = ["ai", "web", "desktop", "systems", "automation"];
 
 window.PROJECTS = [
+  {
+    name: "Ember",
+    tags: ["desktop", "mobile"],
+    status: "wip",
+    image: {
+      src: "projects/ember-habits.webp",
+      width: 1200,
+      height: 900,
+      alt: {
+        en: "Ember habits screen: a 91-day streak and five habits, three of them done today",
+        fr: "Écran des habitudes d'Ember : une série de 91 jours et cinq habitudes, dont trois faites aujourd'hui"
+      }
+    },
+    desc: {
+      en: "Tasks, a focus timer and habits in one app. Time spent on a task is counted on it, and a focus session can tick a habit by itself. A Windows app with native desktop widgets; the Android version, which works offline and syncs with the PC, is being finalised.",
+      fr: "Les tâches, un minuteur de concentration et les habitudes dans une seule app. Le temps passé sur une tâche lui est compté, et une séance peut cocher une habitude toute seule. Une application Windows avec des widgets de bureau natifs ; la version Android, qui fonctionne hors ligne et se synchronise avec le PC, est en cours de finalisation."
+    },
+    tools: "C# · WPF · React · TypeScript · Node.js · SQLite · Kotlin · Jetpack Compose"
+  },
   {
     name: { en: "Voice Signature Authentication", fr: "Authentification par signature vocale" },
     tags: ["ai", "biometrics"],
