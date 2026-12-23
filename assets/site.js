@@ -5,7 +5,6 @@
     en: {
       toDark: "Switch to dark mode", toLight: "Switch to light mode",
       all: "All",
-      wip: "In progress",
       open: "Open project", close: "Close", prev: "Previous project", next: "Next project",
       count: function (n, f) { return n + (n === 1 ? " project" : " projects") + (f ? " in " + f : ""); },
       more: function (n) { return "Show all " + n + " projects"; }, less: "Show fewer"
@@ -13,7 +12,6 @@
     fr: {
       toDark: "Passer en mode sombre", toLight: "Passer en mode clair",
       all: "Tous",
-      wip: "En cours",
       open: "Ouvrir le projet", close: "Fermer", prev: "Projet précédent", next: "Projet suivant",
       count: function (n, f) { return n + " projet" + (n === 1 ? "" : "s") + (f ? " · " + f : ""); },
       more: function (n) { return "Voir les " + n + " projets"; }, less: "Voir moins"
@@ -244,7 +242,6 @@
     });
     return d;
   }
-  function status(p) { return p.status === "wip" ? el("span", "status", T.wip) : null; }
 
   // The picture at the top of a pin: the project's screenshot at its own
   // proportions, or, until it has one, a cover drawn from its name and tags.
@@ -304,7 +301,6 @@
     var body = el("div", "pin-body");
     var top = el("div", "pin-top");
     top.appendChild(el("span", "", String(i + 1).padStart(2, "0")));
-    var s = status(p); if (s) top.appendChild(s);
     // A drawn cover already shows the name large, so its title is kept for screen readers only.
     body.append(top, el("h3", p.image ? "" : "visually-hidden", tr(p.name)), el("p", "pin-desc", tr(p.desc)), el("p", "tools", p.tools));
     var l = links(p); if (l) body.appendChild(l);
@@ -360,7 +356,6 @@
     focusStage.scrollTop = focusCard.scrollTop = focusInfo.scrollTop = 0;
     var top = el("div", "pin-top");
     top.appendChild(el("span", "", String(i + 1).padStart(2, "0") + " / " + String(data.length).padStart(2, "0")));
-    var s = status(p); if (s) top.appendChild(s);
     var title = el("h3", "", tr(p.name));
     title.id = "focus-title";
     focusInfo.replaceChildren(top, title, el("p", "focus-desc", tr(p.desc)), el("p", "tools", p.tools));

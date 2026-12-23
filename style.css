@@ -165,7 +165,6 @@ nav .btn { min-height: 2.5rem; padding: 0 1.1rem; font-weight: 500; }
 .chip:hover { border-color: var(--ink); }
 .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
 
-.status { font: .7rem var(--mono); padding: .2rem .5rem; border-radius: 4px; background: var(--mark); color: var(--ink); white-space: nowrap; }
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; }
 .tags li { font-size: .78rem; color: var(--muted); border: 1px solid var(--rule); border-radius: 999px; padding: .15rem .65rem; }
 

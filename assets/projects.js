@@ -4,7 +4,6 @@
   To add a project, copy one entry and fill it in. Newest first.
     name    the project's name (a string, or { en, fr } if it differs)
     tags    keys from TAGS below; the first ones are shown on the row
-    status  optional: "wip" shows "In progress"
     desc    { en, fr }
     tools   one line, shown as is
     links   optional: [{ label: { en, fr }, href }], e.g. code or live demo
@@ -34,6 +33,62 @@ window.TAGS = {
 window.FILTERS = ["ai", "web", "desktop", "systems", "automation"];
 
 window.PROJECTS = [
+  {
+    name: "Bokiko",
+    tags: ["desktop"],
+    image: {
+      src: "projects/bokiko-cover.webp",
+      width: 1200,
+      height: 900,
+      alt: {
+        en: "Bokiko: the book in progress, with a button to go back to its page, and the next books below",
+        fr: "Bokiko : le livre en cours, avec un bouton pour reprendre sa page, et les livres suivants dessous"
+      }
+    },
+    poster: {
+      src: { en: "projects/bokiko-en.webp", fr: "projects/bokiko-fr.webp" },
+      width: 2400,
+      height: 1500,
+      alt: {
+        en: "Bokiko poster, \"Pick up your page.\": the home screen, open on The Count of Monte Cristo",
+        fr: "Affiche de Bokiko, « Reprenez votre page. » : l'écran d'accueil, ouvert sur Le Comte de Monte-Cristo"
+      }
+    },
+    details: [
+      {
+        src: "projects/bokiko-page.webp",
+        alt: { en: "A page of The Count of Monte Cristo with a highlighted passage, the reading controls above it and the settings panel beside it", fr: "Une page du Comte de Monte-Cristo avec un passage surligné, les commandes de lecture au-dessus et le panneau Réglages à côté" },
+        title: { en: "A page set for your eyes", fr: "Une page réglée pour vos yeux" },
+        text: {
+          en: "Text size, spacing, margins, font and paper are set right beside the page, and you keep your place. The controls fade while you read and come back when you move the mouse.",
+          fr: "Taille, interligne, marges, police et papier se règlent à côté de la page, sans perdre le passage. Les commandes s'effacent pendant la lecture et reviennent quand la souris bouge."
+        }
+      },
+      {
+        src: "projects/bokiko-pdf.webp",
+        alt: { en: "The same PDF twice, under the reading controls: the original page with its wide margins, then its text in larger type", fr: "Le même PDF deux fois, sous les commandes de lecture : la page d'origine avec ses grandes marges, puis son texte en plus gros" },
+        title: { en: "PDFs you can actually read", fr: "Des PDF enfin lisibles" },
+        text: {
+          en: "Bokiko trims the empty margins of a PDF, or takes its text and lays it out again like a book, in the size you like.",
+          fr: "Bokiko retire les marges vides d'un PDF, ou reprend son texte et le remet en page comme un livre, à la taille voulue."
+        }
+      },
+      {
+        src: "projects/bokiko-calendar.webp",
+        alt: { en: "Bokiko's menu beside the December calendar, darker on the days with more reading, with the time spent on each book", fr: "Le menu de Bokiko à côté du calendrier de décembre, plus foncé les jours où l'on a plus lu, avec le temps passé sur chaque livre" },
+        title: { en: "See how far you've sailed", fr: "Le sillage de vos lectures" },
+        text: {
+          en: "Your days, the time spent on each book and the ones you finished have a page of their own. Have a look when you feel like it: none of it shows while you read.",
+          fr: "Les jours, le temps par livre et les livres terminés ont leur propre page. On y passe quand l'envie vient : rien de tout cela ne s'affiche pendant la lecture."
+        }
+      }
+    ],
+    desc: {
+      en: "Your book is waiting, right where you left it. Bokiko opens your EPUBs and PDFs on Windows, and one click drops you back into the story. Nothing comes between you and the page, except a highlighter when a line deserves it. No scores, no guilt over a day you missed. And your books stay on your computer.",
+      fr: "Votre livre vous attend à la bonne page. Bokiko ouvre vos EPUB et vos PDF sous Windows : un clic, et l'histoire reprend où vous l'aviez laissée. Rien entre vous et le texte, sauf un surligneur quand une phrase vous plaît. Pas de score, pas de reproche pour un jour manqué. Et vos livres restent sur votre ordinateur."
+    },
+    tools: "C# · .NET · WinUI 3 · WebView2 · PDFium · SQLite"
+  },
   {
     name: "Ember",
     tags: ["desktop", "mobile"],
@@ -85,19 +140,10 @@ window.PROJECTS = [
       }
     ],
     desc: {
-      en: "Tasks, a focus timer and habits in one app. Time spent on a task is counted on it, and a focus session can tick a habit by itself. A Windows app with native desktop widgets; the Android version, which works offline and syncs with the PC, is being finalised.",
-      fr: "Les tâches, un minuteur de concentration et les habitudes dans une seule app. Le temps passé sur une tâche lui est compté, et une séance peut cocher une habitude toute seule. Une application Windows avec des widgets de bureau natifs ; la version Android, qui fonctionne hors ligne et se synchronise avec le PC, est en cours de finalisation."
+      en: "Tasks, a focus timer and habits in one app. Time spent on a task is counted on it, and a focus session can tick a habit by itself. A Windows app with native desktop widgets, and an Android version that works offline and syncs with the PC.",
+      fr: "Les tâches, un minuteur de concentration et les habitudes dans une seule app. Le temps passé sur une tâche lui est compté, et une séance peut cocher une habitude toute seule. Une application Windows avec des widgets de bureau natifs, et une version Android qui fonctionne hors ligne et se synchronise avec le PC."
     },
     tools: "C# · WPF · React · TypeScript · Node.js · SQLite · Kotlin · Jetpack Compose"
-  },
-  {
-    name: { en: "Voice Signature Authentication", fr: "Authentification par signature vocale" },
-    tags: ["ai", "biometrics"],
-    desc: {
-      en: "Log in with your voice. The system detects when someone is speaking, removes background noise, then checks the voice against the enrolled user. SpeechBrain models run with ONNX Runtime inside a C++ server built on Crow.",
-      fr: "Se connecter avec sa voix. Le système détecte quand quelqu'un parle, supprime le bruit de fond, puis compare la voix à celle de l'utilisateur enregistré. Les modèles SpeechBrain tournent avec ONNX Runtime dans un serveur C++ basé sur Crow."
-    },
-    tools: "C++ · Crow · Python · ONNX Runtime · SpeechBrain"
   },
   {
     name: "Solfa Scanner",
