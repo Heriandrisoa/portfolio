@@ -39,12 +39,12 @@ window.PROJECTS = [
     tags: ["desktop", "mobile"],
     status: "wip",
     image: {
-      src: { en: "projects/ember-cover-en.webp", fr: "projects/ember-cover-fr.webp" },
+      src: "projects/ember-cover.webp",
       width: 1200,
       height: 900,
       alt: {
-        en: "Ember, \"Tasks. Focus. Habits.\": the day's tasks, a running focus timer and habit streaks",
-        fr: "Ember, « Tâches. Focus. Habitudes. » : les tâches du jour, un minuteur en marche et des séries d'habitudes"
+        en: "Ember: the day's tasks, a running focus timer and habit streaks",
+        fr: "Ember : les tâches du jour, un minuteur en marche et des séries d'habitudes"
       }
     },
     poster: {
