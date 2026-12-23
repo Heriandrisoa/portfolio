@@ -103,18 +103,56 @@ window.PROJECTS = [
     name: "Solfa Scanner",
     tags: ["web", "ai", "documents"],
     image: {
-      src: "projects/solfa-scanner.webp",
-      width: 1600,
-      height: 1000,
+      src: "projects/solfa-cover.webp",
+      width: 1200,
+      height: 900,
       alt: {
-        en: "Solfa Scanner home page: \"Scan. Listen. Play.\" next to a sol-fa score and the player",
-        fr: "Page d'accueil de Solfa Scanner : « Scannez. Écoutez. Jouez. » à côté d'une partition sol-fa et du lecteur"
+        en: "Solfa Scanner on a computer and a phone: a four-part score with the alto line in burgundy",
+        fr: "Solfa Scanner sur ordinateur et sur téléphone : une partition à quatre voix, l'alto en bordeaux"
       }
     },
-    desc: {
-      en: "Turns a photo of printed sheet music (tonic sol-fa) into music you can play. Users take a picture, correct any misread notes, and listen. A Python parser builds a structured song model that the React app uses.",
-      fr: "Transforme la photo d'une partition imprimée (en solfège tonic sol-fa) en musique que l'on peut écouter. On prend une photo, on corrige les notes mal lues, puis on écoute. Un analyseur Python construit un modèle structuré du chant, utilisé par l'application React."
+    poster: {
+      src: { en: "projects/solfa-en.webp", fr: "projects/solfa-fr.webp" },
+      width: 2400,
+      height: 1500,
+      alt: {
+        en: "Solfa Scanner poster, \"Hear every voice.\": the score screen, with the alto line in burgundy and a volume for each voice",
+        fr: "Affiche de Solfa Scanner, « Entendez chaque voix. » : l'écran de la partition, avec l'alto en bordeaux et un volume par voix"
+      }
     },
-    tools: "React · TypeScript · Python · FastAPI · Pydantic"
+    details: [
+      {
+        src: "projects/solfa-photo.webp",
+        alt: { en: "The same page twice: printed sol-fa on the left, the notes the app read on the right", fr: "La même page deux fois : le sol-fa imprimé à gauche, les notes lues par l'application à droite" },
+        title: { en: "From the printed page to the notes", fr: "De la page imprimée aux notes" },
+        text: {
+          en: "Take a photo or import a PDF. The page is straightened, cleaned up, then read voice by voice, up to four voices.",
+          fr: "Prenez une photo ou importez un PDF. La page est redressée, nettoyée, puis lue voix par voix, jusqu'à quatre voix."
+        }
+      },
+      {
+        src: "projects/solfa-voice.webp",
+        alt: { en: "Phone screen: the alto line in burgundy, the three other voices as thin bars below", fr: "Écran de téléphone : la ligne d'alto en bordeaux, les trois autres voix en traits fins dessous" },
+        title: { en: "Sing your part, the others play along", fr: "Chantez votre voix, les autres vous accompagnent" },
+        text: {
+          en: "Choose soprano, alto, tenor or bass. Your line stands out, the app plays the other three, and you can slow down or loop a hard passage.",
+          fr: "Choisissez soprano, alto, ténor ou basse. Votre ligne ressort, l'application joue les trois autres, et vous pouvez ralentir ou répéter un passage difficile."
+        }
+      },
+      {
+        src: "projects/solfa-doubt.webp",
+        alt: { en: "A doubtful note circled in the score, with the choice to keep \"t\" or go back to \"f\"", fr: "Une note douteuse entourée dans la partition, avec le choix de garder « t » ou de remettre « f »" },
+        title: { en: "It tells you when it isn't sure", fr: "Quand elle doute, elle le dit" },
+        text: {
+          en: "Uncertain notes are circled, with the correction the rest of the score suggests. One tap settles it.",
+          fr: "Les notes incertaines sont entourées, avec la correction que suggère le reste de la partition. Un clic suffit pour trancher."
+        }
+      }
+    ],
+    desc: {
+      en: "Turns a photo of printed sheet music (tonic sol-fa) into music you can play. Take a picture, check the few notes the app has doubts about, then listen to each voice or sing yours with the others. The result can be exported as a MIDI file.",
+      fr: "Transforme la photo d'une partition imprimée (en notation tonic sol-fa) en musique que l'on peut écouter. On prend une photo, on vérifie les quelques notes douteuses, puis on écoute chaque voix ou on chante la sienne avec les autres. Le résultat s'exporte en fichier MIDI."
+    },
+    tools: "React · TypeScript · Node.js · Express · Tesseract · Tone.js"
   }
 ];
