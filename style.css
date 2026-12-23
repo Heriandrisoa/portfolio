@@ -105,32 +105,42 @@ nav .btn { min-height: 2.5rem; padding: 0 1.1rem; font-weight: 500; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; overflow: hidden; isolation: isolate; }
-.hero-inner { padding-top: clamp(4rem, 11vw, 8rem); padding-bottom: clamp(4rem, 10vw, 7rem); }
-/* Flowing lines drawn by assets/site.js, faded at the top and bottom. */
+.hero-inner { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 4.5rem); padding-top: clamp(3rem, 7vw, 5.5rem); padding-bottom: clamp(3.5rem, 8vw, 6rem); }
+/* Flowing lines drawn by assets/site.js. They stay behind the projects, clear of the text. */
 .hero-waves {
   position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent), linear-gradient(to right, transparent 46%, #000 68%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent), linear-gradient(to right, transparent 46%, #000 68%);
+  mask-composite: intersect;
 }
-/* On phones the text covers the whole width, so the lines step back. */
-@media (max-width: 760px) { .hero-waves { opacity: .5; } }
-/* On wide screens, also quiet the lines on the left where the text sits. */
-@media (min-width: 761px) {
+.hero h1 { margin-top: 1.25rem; font: 600 clamp(2.6rem, 5.1vw, 4.5rem)/1.04 var(--display); letter-spacing: -.035em; text-wrap: balance; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.lede { margin-top: 1.5rem; max-width: 32rem; font-size: 1.19rem; line-height: 1.55; color: var(--text); }
+.cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
+
+/* Two real projects, one over the other; each opens its own details. */
+.hero-work { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.shot { display: block; overflow: hidden; border-radius: 18px; border: 1px solid var(--rule-strong); box-shadow: 0 30px 60px -30px rgb(23 20 15 / .55); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.shot img { display: block; width: 100%; height: auto; }
+.shot-back { grid-area: 1 / 3 / 2 / 13; }
+.shot-front { grid-area: 2 / 1 / 3 / 10; z-index: 1; margin-top: -24%; }
+.shot:hover { transform: translateY(-6px); }
+
+@media (max-width: 860px) {
+  .hero-inner { grid-template-columns: minmax(0, 1fr); }
   .hero-waves {
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent), linear-gradient(to right, rgb(0 0 0 / .3) 20%, #000 65%);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent), linear-gradient(to right, rgb(0 0 0 / .3) 20%, #000 65%);
-    mask-composite: intersect;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 55%, #000 75%, transparent);
+    mask-image: linear-gradient(to bottom, transparent 55%, #000 75%, transparent);
   }
 }
-.hero h1 { margin-top: 1.5rem; max-width: 15ch; font: 600 clamp(2.75rem, 7vw, 5.75rem)/1.02 var(--display); letter-spacing: -.04em; text-wrap: balance; }
-.hero h1 em { font-style: normal; color: var(--accent); }
-.lede { margin-top: 1.75rem; max-width: 34rem; font-size: 1.19rem; line-height: 1.55; color: var(--muted); }
-.cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
 
 /* ---------- Sections ---------- */
 .section { padding-top: clamp(4rem, 8vw, 5.5rem); padding-bottom: clamp(4rem, 8vw, 5.5rem); }
 .ruled { border-top: 1px solid var(--rule); }
+.section-small { padding-top: clamp(2.5rem, 5vw, 3.5rem); padding-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+.section-small h2 { font-size: 1.375rem; letter-spacing: -.02em; }
+.section-small .section-head { margin-bottom: 1.5rem; }
 .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 3rem; }
 .section-head p { color: var(--muted); }
 
@@ -221,8 +231,17 @@ nav .btn { min-height: 2.5rem; padding: 0 1.1rem; font-weight: 500; }
 .focus-media .cover-name { font-size: clamp(2.5rem, 5vw, 4.5rem); }
 .focus-info { display: flex; flex-direction: column; gap: .9rem; padding: 2.25rem 2rem 2rem; overflow-y: auto; }
 .focus-info h3 { font-size: clamp(1.6rem, 2.4vw, 2.2rem); line-height: 1.1; padding-right: 2rem; }
+.focus-info .pin-top { padding-right: 2.25rem; }
 .focus-desc { font-size: 1.05rem; line-height: 1.65; color: var(--text); }
 .focus-info .links { display: flex; flex-wrap: wrap; gap: 1rem; font-weight: 500; }
+/* A project with details: its pictures scroll beside the text. */
+.focus-card.has-details { height: calc(100vh - 2rem); grid-template-rows: minmax(0, 1fr); }
+.has-details .focus-stage { display: block; overflow-y: auto; overscroll-behavior: contain; padding: 1.25rem; }
+.focus-stage:focus-visible { outline-offset: -4px; }
+.focus-poster, .focus-detail img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.focus-detail { margin-top: 2rem; }
+.focus-detail h4 { margin: 1rem 0 0; font: 600 1.25rem/1.2 var(--display); letter-spacing: -.02em; }
+.focus-detail p { margin-top: .4rem; color: var(--text); }
 .focus-close, .focus-nav { position: absolute; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid var(--rule-strong); background: var(--bg); color: var(--ink); font-size: 1.25rem; cursor: pointer; transition: transform .2s, background-color .2s; }
 .focus-close { top: .9rem; right: .9rem; z-index: 3; font-size: 1.6rem; }
 .focus-nav { top: 50%; transform: translateY(-50%); }
@@ -248,14 +267,13 @@ nav .btn { min-height: 2.5rem; padding: 0 1.1rem; font-weight: 500; }
 .next span { color: var(--accent); }
 
 /* Stack */
-.stack-row { display: grid; grid-template-columns: 10rem 1fr; gap: 1.5rem; align-items: start; padding: 1rem 0; border-top: 1px solid var(--rule); }
-.stack-row:last-child { border-bottom: 1px solid var(--rule); }
-.stack-row h3 { padding-top: .5rem; font: 500 .78rem var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
-.chips { display: flex; flex-wrap: wrap; gap: .45rem; }
-.chips li { display: inline-flex; align-items: center; gap: .5rem; padding: .3rem .7rem .3rem .35rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; font-size: .9rem; line-height: 1.2; }
+.stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 1.5rem 2.5rem; }
+.stack-row h3 { margin-bottom: .6rem; font: 500 .78rem var(--mono); color: var(--accent); letter-spacing: .02em; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+.chips li { display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem; line-height: 1.2; color: var(--text); }
 /* Logos sit on a light tile so dark marks stay visible in dark mode. */
-.ico { width: 1.6rem; height: 1.6rem; padding: .2rem; background: #FBF9F4; border-radius: 5px; flex: none; }
-.ico.mono { display: inline-grid; place-items: center; padding: 0; background: var(--accent); color: #FFF; font: 700 .6rem var(--mono); }
+.ico { width: 1.35rem; height: 1.35rem; padding: .15rem; background: #FBF9F4; border-radius: 5px; flex: none; }
+.ico.mono { display: inline-grid; place-items: center; padding: 0; background: var(--accent); color: #FFF; font: 700 .52rem var(--mono); }
 
 /* About + education */
 .about { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: clamp(2.5rem, 6vw, 4rem); }
@@ -282,13 +300,17 @@ nav .btn { min-height: 2.5rem; padding: 0 1.1rem; font-weight: 500; }
 .contact .btn:hover { background: #F0764B; color: #17140F; }
 .contact .btn-ghost { background: transparent; color: #F4F1EA; border-color: #4A4339; }
 .contact .btn-ghost:hover { background: #2A251E; }
+.steps { counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 2rem 2.5rem; margin-top: 4rem; }
+.steps li { counter-increment: step; padding-top: 1.25rem; border-top: 1px solid #4A4339; }
+.steps h3 { font-size: 1.375rem; }
+.steps h3::before { content: counter(step); margin-right: .6rem; color: #F0764B; }
+.steps p { margin-top: .5rem; color: #C9C0B1; }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin-top: 4.5rem; padding: 1.25rem 0 2.5rem; border-top: 1px solid #3A342B; font: .78rem var(--mono); color: #A39A8B; }
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 760px) {
   nav { gap: .75rem; }
   nav .hide-sm { display: none; }
-  .stack-row { grid-template-columns: 1fr; gap: .6rem; }
   .focus-card { grid-template-columns: 1fr; overflow-y: auto; }
   .focus-stage { min-height: 0; }
   .focus-media img { max-height: 55vh; }
@@ -298,13 +320,22 @@ nav .btn { min-height: 2.5rem; padding: 0 1.1rem; font-weight: 500; }
   .focus-prev { left: auto; right: 4.25rem; }
   .focus-next { right: .9rem; }
   .focus-info { padding-bottom: 4.5rem; }
-  .stack-row h3 { padding-top: 0; }
+  .focus-card.has-details { height: auto; grid-template-rows: none; }
+  .has-details .focus-info { order: -1; padding-bottom: 1rem; }
+  .has-details .focus-stage { overflow: visible; padding-bottom: 5rem; }
   .facts div { grid-template-columns: 1fr; gap: .2rem; }
+}
+
+@media (max-width: 360px) {
+  .top-inner, nav { gap: .5rem; }
+  .brand { gap: .45rem; font-size: .95rem; }
+  nav .btn { padding: 0 .75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  body, .pin, .pin-media img, .btn { transition: none; }
+  body, .pin, .pin-media img, .btn, .shot { transition: none; }
+  .shot:hover { transform: none; }
   .pin:hover, .pin:focus-within { transform: none; }
   .focus[open], .focus[open]::backdrop, .focus-card.swap { animation: none; }
 }

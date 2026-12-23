@@ -212,7 +212,9 @@
   if (footer) footer.prepend(moreBtn);
   // The "your project could be next" link becomes the wall's last pin.
   var nextLink = document.querySelector(".work-foot .next");
-  mount.replaceChildren(filtersEl, wall);
+  // Filters only help once there is something to sort through.
+  if (data.length < 6) mount.replaceChildren(wall);
+  else mount.replaceChildren(filtersEl, wall);
 
   function tagLabel(k) { return tr(TAGS[k]) || k; }
   // Redrawing replaces the buttons, so the clicked one gets focus back by its key.
@@ -252,7 +254,7 @@
     if (p.image) {
       var fig = el("figure", "pin-media");
       var img = el("img");
-      img.src = assetsBase + p.image.src;
+      img.src = assetsBase + tr(p.image.src);
       img.alt = tr(p.image.alt) || "";
       img.loading = "lazy";
       img.decoding = "async";
@@ -274,6 +276,26 @@
     }
     cover.append(el("span", "cover-tag", tagLabel(p.tags[0])), art, el("span", "cover-name", tr(p.name)));
     return cover;
+  }
+
+  // What the focus view shows beside the text: the picture, or, for a project
+  // with details, its poster and each detail one under the other.
+  function picture(d, cls) {
+    var img = el("img", cls);
+    img.src = assetsBase + tr(d.src);
+    img.alt = tr(d.alt) || "";
+    img.width = d.width || 1200;
+    img.height = d.height || 900;
+    return img;
+  }
+  function details(p) {
+    var parts = p.poster ? [picture(p.poster, "focus-poster")] : [];
+    p.details.forEach(function (d) {
+      var s = el("section", "focus-detail");
+      s.append(picture(d), el("h4", "", tr(d.title)), el("p", "", tr(d.text)));
+      parts.push(s);
+    });
+    return parts;
   }
 
   function pin(p, i) {
@@ -322,10 +344,20 @@
   var returnTo = null;
   function fillFocus() {
     var i = shownIdx[focusAt], p = data[i];
-    var m = media(p, i);
-    m.classList.add("focus-media");
-    if (m.tagName === "FIGURE") m.querySelector("img").loading = "eager";
-    focusStage.replaceChildren(m);
+    focusCard.classList.toggle("has-details", !!p.details);
+    if (p.details) {
+      focusStage.replaceChildren.apply(focusStage, details(p));
+      focusStage.tabIndex = 0; // so the pictures can be scrolled with the keyboard
+      focusStage.setAttribute("role", "region");
+      focusStage.setAttribute("aria-label", tr(p.name));
+    } else {
+      var m = media(p, i);
+      m.classList.add("focus-media");
+      if (m.tagName === "FIGURE") m.querySelector("img").loading = "eager";
+      focusStage.replaceChildren(m);
+      ["tabindex", "role", "aria-label"].forEach(function (a) { focusStage.removeAttribute(a); });
+    }
+    focusStage.scrollTop = focusCard.scrollTop = focusInfo.scrollTop = 0;
     var top = el("div", "pin-top");
     top.appendChild(el("span", "", String(i + 1).padStart(2, "0") + " / " + String(data.length).padStart(2, "0")));
     var s = status(p); if (s) top.appendChild(s);
@@ -357,6 +389,16 @@
   dialog.addEventListener("close", function () {
     document.documentElement.classList.remove("has-focus");
     if (returnTo && document.contains(returnTo)) returnTo.focus();
+  });
+  // The pictures in the hero open their project, instead of only scrolling to the list.
+  document.querySelectorAll("[data-project]").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      var i = data.findIndex(function (p) { return p.name === link.dataset.project; });
+      if (i === -1 || shownIdx.indexOf(i) === -1) return;
+      e.preventDefault();
+      openFocus(i, link);
+    });
   });
   closeBtn.addEventListener("click", closeFocus);
   prevBtn.addEventListener("click", function () { step(-1); });
