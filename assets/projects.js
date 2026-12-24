@@ -30,7 +30,7 @@ window.TAGS = {
   cpp: { en: "C++", fr: "C++" }
 };
 
-window.FILTERS = ["ai", "web", "desktop", "systems", "automation"];
+window.FILTERS = ["web", "desktop", "mobile", "ai"];
 
 window.PROJECTS = [
   {

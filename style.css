@@ -145,7 +145,7 @@ nav .btn { min-height: 2.5rem; padding: 0 1.1rem; font-weight: 500; }
 .section-head p { color: var(--muted); }
 
 /* Services */
-.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 2.5rem; }
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); gap: 2.5rem; }
 .services li { display: flex; flex-direction: column; gap: .85rem; padding-top: 1.5rem; border-top: 2px solid var(--ink); }
 .services .no { display: flex; justify-content: space-between; align-items: center; font: .8rem var(--mono); color: var(--accent); }
 .meter { display: flex; align-items: flex-end; gap: 2px; height: 16px; }
