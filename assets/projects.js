@@ -35,14 +35,14 @@ window.FILTERS = ["ai", "web", "desktop", "systems", "automation"];
 window.PROJECTS = [
   {
     name: "Bokiko",
-    tags: ["desktop"],
+    tags: ["desktop", "mobile"],
     image: {
       src: "projects/bokiko-cover.webp",
       width: 1200,
       height: 900,
       alt: {
-        en: "Bokiko: the book in progress, with a button to go back to its page, and the next books below",
-        fr: "Bokiko : le livre en cours, avec un bouton pour reprendre sa page, et les livres suivants dessous"
+        en: "Bokiko on a PC and on a phone: both show the book in progress, with a button to go back to its page",
+        fr: "Bokiko sur PC et sur téléphone : les deux montrent le livre en cours, avec un bouton pour reprendre sa page"
       }
     },
     poster: {
@@ -50,11 +50,20 @@ window.PROJECTS = [
       width: 2400,
       height: 1500,
       alt: {
-        en: "Bokiko poster, \"Pick up your page.\": the home screen, open on The Count of Monte Cristo",
-        fr: "Affiche de Bokiko, « Reprenez votre page. » : l'écran d'accueil, ouvert sur Le Comte de Monte-Cristo"
+        en: "Bokiko poster, \"Pick up your page.\": the home screen on a PC and on a phone, both open on The Count of Monte Cristo",
+        fr: "Affiche de Bokiko, « Reprenez votre page. » : l'écran d'accueil sur PC et sur téléphone, ouvert sur Le Comte de Monte-Cristo"
       }
     },
     details: [
+      {
+        src: "projects/bokiko-phone.webp",
+        alt: { en: "Three phone screens: a page of The Count of Monte Cristo with a highlighted passage, the list of highlighted passages, and the library", fr: "Trois écrans de téléphone : une page du Comte de Monte-Cristo avec un passage surligné, la liste des passages surlignés et la bibliothèque" },
+        title: { en: "The same book, in your pocket", fr: "Le même livre, dans la poche" },
+        text: {
+          en: "The Android app is native, made for a thumb: pages scroll without a break, a long press highlights, and every passage you kept waits in one list. On the same network, phone and PC pass each other your page, books and highlights directly, with no account.",
+          fr: "L'application Android est native et pensée pour le pouce : le texte défile sans coupure, un appui long surligne, et tous vos passages se retrouvent dans une liste. Sur le même réseau, téléphone et PC se passent directement la page, les livres et les surlignages, sans compte."
+        }
+      },
       {
         src: "projects/bokiko-page.webp",
         alt: { en: "A page of The Count of Monte Cristo with a highlighted passage, the reading controls above it and the settings panel beside it", fr: "Une page du Comte de Monte-Cristo avec un passage surligné, les commandes de lecture au-dessus et le panneau Réglages à côté" },
@@ -84,10 +93,10 @@ window.PROJECTS = [
       }
     ],
     desc: {
-      en: "Your book is waiting, right where you left it. Bokiko opens your EPUBs and PDFs on Windows, and one click drops you back into the story. Nothing comes between you and the page, except a highlighter when a line deserves it. No scores, no guilt over a day you missed. And your books stay on your computer.",
-      fr: "Votre livre vous attend à la bonne page. Bokiko ouvre vos EPUB et vos PDF sous Windows : un clic, et l'histoire reprend où vous l'aviez laissée. Rien entre vous et le texte, sauf un surligneur quand une phrase vous plaît. Pas de score, pas de reproche pour un jour manqué. Et vos livres restent sur votre ordinateur."
+      en: "Your book is waiting, right where you left it, on your PC and on your phone. Bokiko opens your EPUBs and PDFs on Windows and Android, and one tap drops you back into the story. Start a chapter at your desk, finish it on the sofa. Nothing comes between you and the page, except a highlighter when a line deserves it. No scores, no guilt over a day you missed. And your books stay on your own devices.",
+      fr: "Votre livre vous attend à la bonne page, sur votre PC comme sur votre téléphone. Bokiko ouvre vos EPUB et vos PDF sous Windows et Android : un geste, et l'histoire reprend où vous l'aviez laissée. Un chapitre commencé au bureau se termine sur le canapé. Rien entre vous et le texte, sauf un surligneur quand une phrase vous plaît. Pas de score, pas de reproche pour un jour manqué. Et vos livres restent sur vos appareils."
     },
-    tools: "C# · .NET · WinUI 3 · WebView2 · PDFium · SQLite"
+    tools: "C# · .NET · WinUI 3 · Kotlin · Jetpack Compose · WebView · PDFium · SQLite"
   },
   {
     name: "Ember",
