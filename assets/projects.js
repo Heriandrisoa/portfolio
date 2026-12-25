@@ -106,8 +106,8 @@ window.PROJECTS = [
       width: 1200,
       height: 900,
       alt: {
-        en: "Ember: the day's tasks, a running focus timer and habit streaks",
-        fr: "Ember : les tâches du jour, un minuteur en marche et des séries d'habitudes"
+        en: "Ember: the day's tasks, a campfire burning in the focus timer, and habit streaks",
+        fr: "Ember : les tâches du jour, un feu de camp dans le minuteur et des séries d'habitudes"
       }
     },
     poster: {
@@ -115,23 +115,32 @@ window.PROJECTS = [
       width: 2400,
       height: 1500,
       alt: {
-        en: "Ember poster, \"Keep the fire going.\": the Today screen with tasks, timer and habits side by side",
-        fr: "Affiche d'Ember, « Gardez la flamme. » : l'écran du jour avec les tâches, le minuteur et les habitudes côte à côte"
+        en: "Ember poster, \"Keep the fire going.\": the focus screen and its campfire, between the day's tasks and the habits",
+        fr: "Affiche d'Ember, « Gardez la flamme. » : l'écran de concentration et son feu de camp, entre les tâches du jour et les habitudes"
       }
     },
     details: [
       {
         src: "projects/ember-focus.webp",
-        alt: { en: "Focus screen: 18:06 left above a circle of embers", fr: "Écran de concentration : 18:06 restantes au-dessus d'un cercle de braises" },
+        alt: { en: "Focus screen: a campfire inside the timer's ring, with 05:39 left", fr: "Écran de concentration : un feu de camp dans le cercle du minuteur, 05:39 restantes" },
         title: { en: "A timer with nothing in the way", fr: "Un minuteur, et rien autour" },
         text: {
-          en: "Pick a category and press start. Glowing embers mark the round, and nothing else asks for your attention.",
-          fr: "Choisissez une catégorie et lancez. Un cercle de braises marque la séance, et rien d'autre ne réclame votre attention."
+          en: "Pick a category and press start. A campfire grows as the round goes on, and nothing else asks for your attention.",
+          fr: "Choisissez une catégorie et lancez. Un feu de camp grandit au fil de la séance, et rien d'autre ne réclame votre attention."
+        }
+      },
+      {
+        src: "projects/ember-break.webp",
+        alt: { en: "Break screen: a waterfall, a cherry tree in bloom and a koi swimming up the falls, with 02:56 left", fr: "Écran de pause : une cascade, un cerisier en fleur et une carpe koï qui remonte la chute, 02:56 restantes" },
+        title: { en: "Breaks worth taking", fr: "Des pauses qui reposent vraiment" },
+        text: {
+          en: "When the round ends, a waterfall comes to life and goes from night to daylight. All you have to do is watch.",
+          fr: "À la fin de la séance, une cascade s'anime et passe de la nuit au plein jour. Il n'y a plus qu'à regarder."
         }
       },
       {
         src: "projects/ember-habits.webp",
-        alt: { en: "Habits screen: a 91-day streak and five habits, three of them done today", fr: "Écran des habitudes : une série de 91 jours et cinq habitudes, dont trois faites aujourd'hui" },
+        alt: { en: "Habits screen in the light theme: a 91-day streak, and habits grouped by category with their own streak and duration", fr: "Écran des habitudes en thème clair : une série de 91 jours, et des habitudes par catégorie, avec leur série et leur durée" },
         title: { en: "Streaks you want to keep", fr: "Des séries qu'on a envie de garder" },
         text: {
           en: "Each habit has its own flame. It grows and changes colour as the days add up.",
@@ -140,7 +149,7 @@ window.PROJECTS = [
       },
       {
         src: "projects/ember-widgets.webp",
-        alt: { en: "Desktop widgets: today's tasks, the timer, focus time and the next task", fr: "Widgets de bureau : tâches du jour, minuteur, temps de concentration et prochaine tâche" },
+        alt: { en: "Desktop widgets: today's tasks, the campfire timer in two sizes and today's focus time", fr: "Widgets de bureau : tâches du jour, minuteur au feu de camp en deux tailles et temps de concentration" },
         title: { en: "Always in sight", fr: "Toujours sous les yeux" },
         text: {
           en: "Native Windows widgets keep the day on the desktop, and stay in sync with the app.",
@@ -149,8 +158,8 @@ window.PROJECTS = [
       }
     ],
     desc: {
-      en: "Tasks, a focus timer and habits in one app. Time spent on a task is counted on it, and a focus session can tick a habit by itself. A Windows app with native desktop widgets, and an Android version that works offline and syncs with the PC.",
-      fr: "Les tâches, un minuteur de concentration et les habitudes dans une seule app. Le temps passé sur une tâche lui est compté, et une séance peut cocher une habitude toute seule. Une application Windows avec des widgets de bureau natifs, et une version Android qui fonctionne hors ligne et se synchronise avec le PC."
+      en: "Tasks, a focus timer and habits in one app. Time spent on a task is counted on it, and a habit can have a focus session of its own. A Windows app with native desktop widgets, and an Android version that works offline and syncs with the PC.",
+      fr: "Les tâches, un minuteur de concentration et les habitudes dans une seule app. Le temps passé sur une tâche lui est compté, et une habitude peut avoir sa propre séance. Une application Windows avec des widgets de bureau natifs, et une version Android qui fonctionne hors ligne et se synchronise avec le PC."
     },
     tools: "C# · WPF · React · TypeScript · Node.js · SQLite · Kotlin · Jetpack Compose"
   },
